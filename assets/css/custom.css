@@ -2,9 +2,9 @@
    Apple Liquid Glass palette & base typography overrides. */
 
 :root {
-  --primary-hue: 24deg;
+  --primary-hue: 204deg;
   --primary-saturation: 88%;
-  --primary-lightness: 42%;
+  --primary-lightness: 44%;
   --navbar-height: 4.75rem;
   --ff-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
     "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei",
@@ -14,9 +14,9 @@
 }
 
 .dark {
-  --primary-hue: 24deg;
-  --primary-saturation: 88%;
-  --primary-lightness: 62%;
+  --primary-hue: 204deg;
+  --primary-saturation: 90%;
+  --primary-lightness: 64%;
 }
 
 html {
@@ -54,13 +54,13 @@ main [class*="text-[color:hsl("] {
   color: hsl(var(--primary-hue) var(--primary-saturation) calc(var(--primary-lightness) * 0.92));
 }
 
-/* Keep standalone headings left-aligned with body prose. */
+/* Keep standalone headings left-aligned with body prose and flush with card inner width. */
 main#content > h1 {
   text-align: left;
 }
 
 main#content > .content {
-  max-width: 48rem;
+  max-width: none;
 }
 
 main#content h1,

@@ -1,0 +1,80 @@
+# Personal Year-by-Year Timeline Data (English)
+# Edit or add years and events below anytime.
+
+- year: "2026"
+  headline: "Steady Distillation · Long-Term Compounding"
+  summary: "Placeholder annual theme summary — replace with your own reflection."
+  events:
+    - date: "2026.06"
+      title: "Key Milestone Placeholder"
+      tag: "Work"
+      summary: "Record major mid-year progress, key engineering judgments, or breakthroughs here."
+      highlights:
+        - "Key deliverable or milestone highlight 1"
+        - "Takeaway or retrospective note 2"
+    - date: "2026.02"
+      title: "Reorganizing Personal Site & Notes"
+      tag: "Personal"
+      summary: "Consolidated reading lists, bookmarks, and technical explorations into a shallow, flat structure."
+      highlights:
+        - "Built an interactive year-by-year personal timeline"
+        - "Added Time → Tag grouping and instant filtering"
+
+- year: "2025"
+  headline: "Deepening Craft · Expanding Horizons"
+  summary: "One-sentence summary of 2025 (placeholder)."
+  events:
+    - date: "2025.10"
+      title: "Core Architecture & Reliability Milestone (Placeholder)"
+      tag: "Engineering"
+      summary: "Notes on scalability, observability, and trade-offs from production work."
+      highlights:
+        - "Performance or reliability upgrade placeholder"
+        - "Tooling and workflow improvement placeholder"
+    - date: "2025.05"
+      title: "Focused Reading & Study Phase (Placeholder)"
+      tag: "Learning"
+      summary: "Deep dive into data platforms, observability systems, and engineering leadership."
+    - date: "2025.01"
+      title: "Annual Reset & Direction Check (Placeholder)"
+      tag: "Life"
+      summary: "Calibrated pace between delivery, deep thinking, and personal time."
+
+- year: "2024"
+  headline: "Building Foundations"
+  summary: "Notable moments and shifts from 2024 (placeholder)."
+  events:
+    - date: "2024.09"
+      title: "Major Delivery & Retrospective (Placeholder)"
+      tag: "Work"
+      summary: "Key project delivery and lessons learned — ready to be replaced with real stories."
+      highlights:
+        - "Key 0-to-1 milestone placeholder"
+    - date: "2024.03"
+      title: "Tooling & Workflow Experiments (Placeholder)"
+      tag: "Explore"
+      summary: "Explored new developer workflows and personal knowledge tools."
+
+- year: "2023"
+  headline: "Focusing on Depth"
+  summary: "Key choices and memories from 2023 (placeholder)."
+  events:
+    - date: "2023.07"
+      title: "Signature Year Milestone (Placeholder)"
+      tag: "Milestone"
+      summary: "Demonstrates a single-event year layout — each year flexibly supports one or many events."
+      highlights:
+        - "Most memorable moment of the year placeholder"
+
+- year: "2022"
+  headline: "Early Chapters & Momentum"
+  summary: "Earlier personal milestones — add more years back as far as you like."
+  events:
+    - date: "2022.08"
+      title: "Key Turning Point (Placeholder)"
+      tag: "Growth"
+      summary: "Capture an early career chapter, role change, or memorable life milestone."
+    - date: "2022.03"
+      title: "Starting the Habit of Writing Things Down (Placeholder)"
+      tag: "Personal"
+      summary: "Began intentionally archiving engineering judgment, books, and useful sites."

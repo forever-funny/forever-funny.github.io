@@ -1,5 +1,5 @@
 /* ==========================================================================
-   02. Atmospheric Ambient Backdrop (Refracts softly behind frosted glass)
+   02. Atmospheric Ambient Backdrop — Glacial Light-Blue Gradient Refraction
    ========================================================================== */
 
 .ff-ambient-backdrop {
@@ -9,19 +9,19 @@
   pointer-events: none;
   overflow: hidden;
   background:
-    radial-gradient(1200px 680px at 14% -8%, rgba(255, 198, 150, 0.26), transparent 62%),
-    radial-gradient(960px 620px at 88% 8%, rgba(186, 214, 255, 0.28), transparent 60%),
-    radial-gradient(880px 580px at 66% 92%, rgba(255, 212, 176, 0.18), transparent 62%),
-    var(--ff-canvas);
+    radial-gradient(1220px 700px at 10% -8%, rgba(125, 211, 252, 0.36), transparent 62%),
+    radial-gradient(980px 640px at 88% 6%, rgba(147, 197, 253, 0.34), transparent 60%),
+    radial-gradient(900px 600px at 56% 94%, rgba(165, 243, 252, 0.28), transparent 64%),
+    linear-gradient(180deg, #f3f9ff 0%, #eef6fd 52%, #f5faff 100%);
   transition: opacity var(--dur-slow) var(--ease-smooth);
 }
 
 .dark .ff-ambient-backdrop {
   background:
-    radial-gradient(1100px 640px at 16% -6%, rgba(214, 106, 44, 0.14), transparent 60%),
-    radial-gradient(980px 620px at 86% 12%, rgba(78, 108, 198, 0.15), transparent 62%),
-    radial-gradient(820px 540px at 54% 96%, rgba(168, 92, 48, 0.09), transparent 62%),
-    var(--ff-canvas);
+    radial-gradient(1120px 660px at 14% -6%, rgba(14, 165, 233, 0.18), transparent 60%),
+    radial-gradient(980px 620px at 86% 10%, rgba(59, 130, 246, 0.18), transparent 62%),
+    radial-gradient(840px 540px at 52% 96%, rgba(6, 182, 212, 0.12), transparent 62%),
+    linear-gradient(180deg, #070d17 0%, #091120 55%, #070c16 100%);
 }
 
 /* Soft slow-breathing orbs for subtle depth behind Liquid Glass cards */
@@ -30,45 +30,45 @@
   border-radius: 9999px;
   filter: blur(88px);
   will-change: transform;
-  opacity: 0.55;
+  opacity: 0.62;
 }
 
 .ff-ambient-orb--warm {
-  width: 34rem;
-  height: 34rem;
-  top: 6%;
-  right: 12%;
-  background: radial-gradient(circle, rgba(242, 159, 98, 0.34), transparent 70%);
+  width: 36rem;
+  height: 36rem;
+  top: 4%;
+  right: 10%;
+  background: radial-gradient(circle, rgba(125, 211, 252, 0.42), rgba(56, 189, 248, 0.14) 55%, transparent 72%);
   animation: ff-orb-drift-a 24s ease-in-out infinite alternate;
 }
 
 .ff-ambient-orb--cool {
-  width: 38rem;
-  height: 38rem;
-  bottom: 4%;
+  width: 40rem;
+  height: 40rem;
+  bottom: 2%;
   left: -6%;
-  background: radial-gradient(circle, rgba(160, 198, 252, 0.30), transparent 72%);
+  background: radial-gradient(circle, rgba(147, 197, 253, 0.38), rgba(165, 243, 252, 0.14) 55%, transparent 74%);
   animation: ff-orb-drift-b 28s ease-in-out infinite alternate;
 }
 
 .dark .ff-ambient-orb--warm {
   opacity: 0.42;
-  background: radial-gradient(circle, rgba(224, 114, 48, 0.22), transparent 70%);
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.24), transparent 70%);
 }
 
 .dark .ff-ambient-orb--cool {
-  opacity: 0.44;
-  background: radial-gradient(circle, rgba(76, 114, 214, 0.22), transparent 72%);
+  opacity: 0.46;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.24), transparent 72%);
 }
 
-/* On long-form reading pages (docs/blog single), keep ambient backdrop whisper-soft */
+/* On long-form reading pages, keep ambient backdrop whisper-soft */
 body[data-ff-reading="true"] .ff-ambient-orb {
-  opacity: 0.24;
+  opacity: 0.28;
 }
 
 .dark body[data-ff-reading="true"] .ff-ambient-orb,
 html.dark body[data-ff-reading="true"] .ff-ambient-orb {
-  opacity: 0.20;
+  opacity: 0.22;
 }
 
 @keyframes ff-orb-drift-a {

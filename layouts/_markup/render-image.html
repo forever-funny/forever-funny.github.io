@@ -1,0 +1,25 @@
+{{- /* Resolve Page Bundle images cleanly so relative paths work both in list drawers and standalone pages */ -}}
+{{- $src := .Destination -}}
+{{- if not (or (strings.HasPrefix $src "http://") (strings.HasPrefix $src "https://") (strings.HasPrefix $src "/") (strings.HasPrefix $src "data:")) -}}
+  {{- with .Page.Resources.Get $src -}}
+    {{- $src = .RelPermalink -}}
+  {{- else -}}
+    {{- $src = $src | relURL -}}
+  {{- end -}}
+{{- end -}}
+{{- $alt := .PlainText | default .Text -}}
+{{- $title := .Title -}}
+<figure class="ff-media-figure">
+  <img
+    src="{{ $src }}"
+    alt="{{ $alt }}"
+    {{- with $title }} title="{{ . }}"{{ end }}
+    class="ff-zoomable-img"
+    data-ff-zoomable="true"
+    loading="lazy"
+    decoding="async"
+  />
+  {{- if or $title $alt -}}
+    <figcaption class="ff-media-caption">{{ with $title }}{{ . }}{{ else }}{{ $alt }}{{ end }}</figcaption>
+  {{- end -}}
+</figure>

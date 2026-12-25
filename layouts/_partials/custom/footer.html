@@ -43,8 +43,8 @@
         type="search"
         autocomplete="off"
         spellcheck="false"
-        placeholder="{{ T "ffSpotlightPlaceholder" | default "搜索笔记、项目、随笔或快捷命令..." }}"
-        aria-label="{{ T "ffSpotlightPlaceholder" | default "搜索笔记、项目、随笔或快捷命令..." }}"
+        placeholder="{{ T "ffSpotlightPlaceholder" | default "搜索时间线、探索、沉淀或快捷命令..." }}"
+        aria-label="{{ T "ffSpotlightPlaceholder" | default "搜索时间线、探索、沉淀或快捷命令..." }}"
       />
       <button type="button" id="ffSpotlightClose" class="ff-spotlight-esc" aria-label="Close">ESC</button>
     </div>
@@ -57,7 +57,7 @@
         <span><kbd>↵</kbd>{{ T "ffSpotlightHintOpen" | default "打开" }}</span>
         <span><kbd>ESC</kbd>{{ T "ffSpotlightHintClose" | default "关闭" }}</span>
       </div>
-      <span>{{ site.Title }} Spotlight</span>
+      <span>{{ T "ffSearchSite" | default "站内搜索" }}</span>
     </div>
   </div>
 </div>

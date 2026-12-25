@@ -18,7 +18,7 @@
   {{- $searchData = $searchData | minify | fingerprint -}}
 {{- end -}}
 
-{{- $isReading := or (eq .Section "docs") (and (eq .Section "blog") .IsPage) -}}
+{{- $isReading := or (and (eq .Section "explore") .IsPage) (and (eq .Section "blog") .IsPage) -}}
 
 {{- $navItems := slice -}}
 {{- range .Site.Menus.main -}}

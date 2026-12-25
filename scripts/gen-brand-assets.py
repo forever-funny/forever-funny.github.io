@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Generate the Forever Funny brand assets.
+"""Generate neutral geometric brand assets for the personal site.
 
-The mark is intentionally built from plain rectangles so the SVG and the
-rasterised PNG/ICO files stay pixel-identical: a rounded brand-orange square
-with a white double-F monogram.
+The mark is a rounded light-blue gradient square containing a minimalist
+white four-point star (no letters or project identifiers).
 
 Run from the repository root:
 
@@ -22,38 +21,61 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 STATIC = ROOT / "static"
 
-BRAND = (198, 87, 13)  # #c6570d
-BRAND_DARK = (214, 97, 18)  # #d66112
+BRAND = (56, 189, 248)  # #38bdf8
+BRAND_DARK = (59, 130, 246)  # #3b82f6
 WHITE = (255, 255, 255)
-INK = (28, 25, 23)  # #1c1917
-MUTED = (120, 113, 108)  # #78716c
-BG = (250, 250, 249)  # #fafaf9
+INK = (15, 23, 42)  # #0f172a
+MUTED = (100, 116, 139)  # #64748b
+BG = (242, 248, 253)  # #f2f8fd
 
-# Double-F geometry in a 32x32 box.
-BARS = [
-    # left F: stem, top bar, middle bar
-    (6.0, 8.0, 2.8, 16.0),
-    (6.0, 8.0, 9.0, 3.2),
-    (6.0, 14.0, 7.0, 2.2),
-    # right F
-    (17.2, 8.0, 2.8, 16.0),
-    (17.2, 8.0, 9.0, 3.2),
-    (17.2, 14.0, 7.0, 2.2),
-]
 RADIUS = 7.0
 
+# Four-point star cubic Bezier segments in a 32x32 viewBox.
+STAR_SEGMENTS = [
+    ((16.0, 5.5), (17.0, 11.4), (20.6, 15.0), (26.5, 16.0)),
+    ((26.5, 16.0), (20.6, 17.0), (17.0, 20.6), (16.0, 26.5)),
+    ((16.0, 26.5), (15.0, 20.6), (11.4, 17.0), (5.5, 16.0)),
+    ((5.5, 16.0), (11.4, 15.0), (15.0, 11.4), (16.0, 5.5)),
+]
 
-def svg(fill: str) -> str:
-    rects = "\n".join(
-        f'    <rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}"/>'
-        for x, y, w, h in BARS
-    )
+
+def svg(start: str, mid: str, end: str, grad_id: str = "sky-grad") -> str:
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">\n'
-        f'  <rect width="32" height="32" rx="{RADIUS:g}" fill="{fill}"/>\n'
-        f'  <g fill="#fff">\n{rects}\n  </g>\n'
+        "  <defs>\n"
+        f'    <linearGradient id="{grad_id}" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">\n'
+        f'      <stop offset="0%" stop-color="{start}"/>\n'
+        f'      <stop offset="50%" stop-color="{mid}"/>\n'
+        f'      <stop offset="100%" stop-color="{end}"/>\n'
+        "    </linearGradient>\n"
+        "  </defs>\n"
+        f'  <rect width="32" height="32" rx="{RADIUS:g}" fill="url(#{grad_id})"/>\n'
+        '  <path d="M16 5.5C17 11.4 20.6 15 26.5 16C20.6 17 17 20.6 16 26.5'
+        'C15 20.6 11.4 17 5.5 16C11.4 15 15 11.4 16 5.5Z" fill="#fff"/>\n'
         "</svg>\n"
     )
+
+
+def sample_star(unit: float, steps: int = 32) -> list[tuple[float, float]]:
+    pts: list[tuple[float, float]] = []
+    for p0, p1, p2, p3 in STAR_SEGMENTS:
+        for i in range(steps):
+            t = i / steps
+            mt = 1.0 - t
+            x = (
+                mt**3 * p0[0]
+                + 3 * mt**2 * t * p1[0]
+                + 3 * mt * t**2 * p2[0]
+                + t**3 * p3[0]
+            )
+            y = (
+                mt**3 * p0[1]
+                + 3 * mt**2 * t * p1[1]
+                + 3 * mt * t**2 * p2[1]
+                + t**3 * p3[1]
+            )
+            pts.append((x * unit, y * unit))
+    return pts
 
 
 def raster(size: int, fill: tuple[int, int, int]) -> Image.Image:
@@ -65,16 +87,7 @@ def raster(size: int, fill: tuple[int, int, int]) -> Image.Image:
     draw.rounded_rectangle(
         (0, 0, big - 1, big - 1), radius=RADIUS * unit, fill=fill + (255,)
     )
-    for x, y, w, h in BARS:
-        draw.rectangle(
-            (
-                round(x * unit),
-                round(y * unit),
-                round((x + w) * unit) - 1,
-                round((y + h) * unit) - 1,
-            ),
-            fill=WHITE + (255,),
-        )
+    draw.polygon(sample_star(unit), fill=WHITE + (255,))
     return img.resize((size, size), Image.LANCZOS)
 
 
@@ -94,23 +107,15 @@ def og_image() -> Image.Image:
 
     title_font = font(
         [r"C:\Windows\Fonts\arialbd.ttf", "/System/Library/Fonts/Supplemental/Arial Bold.ttf"],
-        76,
+        74,
     )
     sub_font = font(
         [r"C:\Windows\Fonts\arial.ttf", "/System/Library/Fonts/Supplemental/Arial.ttf"],
         32,
     )
-    small_font = font(
-        [r"C:\Windows\Fonts\arial.ttf", "/System/Library/Fonts/Supplemental/Arial.ttf"],
-        24,
-    )
 
-    draw.text((280, 248), "Forever Funny", font=title_font, fill=INK)
-    draw.text((284, 356), "Notes · Projects · Essays", font=sub_font, fill=MUTED)
-
-    domain = "forever-funny.github.io"
-    width = draw.textlength(domain, font=small_font)
-    draw.text((1104 - width, 548), domain, font=small_font, fill=MUTED)
+    draw.text((280, 248), "Personal Site", font=title_font, fill=INK)
+    draw.text((284, 356), "Timeline · Explore · Notes", font=sub_font, fill=MUTED)
     return img
 
 
@@ -118,9 +123,9 @@ def main() -> None:
     images_dir = STATIC / "images"
     images_dir.mkdir(parents=True, exist_ok=True)
 
-    (images_dir / "logo.svg").write_text(svg("#c6570d"), encoding="utf-8")
-    (images_dir / "logo-dark.svg").write_text(svg("#d66112"), encoding="utf-8")
-    (STATIC / "favicon.svg").write_text(svg("#c6570d"), encoding="utf-8")
+    (images_dir / "logo.svg").write_text(svg("#7dd3fc", "#38bdf8", "#2563eb"), encoding="utf-8")
+    (images_dir / "logo-dark.svg").write_text(svg("#93e4ff", "#38bdf8", "#3b82f6", "sky-grad-dark"), encoding="utf-8")
+    (STATIC / "favicon.svg").write_text(svg("#7dd3fc", "#38bdf8", "#2563eb"), encoding="utf-8")
 
     for size in (16, 32):
         raster(size, BRAND).save(STATIC / f"favicon-{size}x{size}.png")

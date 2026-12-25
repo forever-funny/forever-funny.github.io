@@ -1,120 +1,71 @@
-# Forever Funny
+# 个人站点内容维护指南
 
-基于 **Hugo + [Hextra](https://github.com/imfing/hextra)** 的双语个人网站。首页是落地页，笔记在 `docs/`，随笔在 `blog/`。
+## 栏目定位
 
-- 本地工程目录：`forever-funny`
-- 远程仓库名：`forever-funny.github.io`（GitHub User Site）
-- 线上地址：https://forever-funny.github.io/
-- 中文在根路径 `/`，英文在 `/en/`；旧的 `/zh-cn/**` 链接通过 `aliases` 跳转
+| 栏目 | 路径 | 定位与特色 |
+|---|---|---|
+| **首页** | `/` | 时间线速览、快捷标签直达、探索与沉淀最新入口 |
+| **时间线** | `/timeline/` | 个人简介 + 按年份切换的经历时间线（数据在 `data/timeline_zh.yaml` / `data/timeline_en.yaml`） |
+| **探索** | `/explore/` | 实用教程库（图文 / 几秒短视频 / 直达外链 / 步骤勾选 / 一键复制分享链接），默认按「时间 → 标签」分组 |
+| **沉淀** | `/blog/` | 精选好文与书单阅读室（作者来源 / 原文外链 / 精选筛选 / 核心摘录 / 字号调节 / 目录速跳），默认按「时间 → 标签」分组 |
 
-## 环境准备
+---
 
-安装 **Hugo Extended**：
+## 日常快速新增内容
 
-```powershell
-winget install Hugo.Hugo.Extended
-hugo version   # 输出中应包含 extended
-```
-
-主题通过 Hugo Module 引入，并已 `hugo mod vendor` 到 `_vendor/`，日常预览无需再拉依赖。更新主题：
+在仓库根目录执行一键脚本，按提示输入标题和标签即可自动生成带注释的模板：
 
 ```powershell
-hugo mod get -u github.com/imfing/hextra
-hugo mod vendor
+.\new-post.ps1
 ```
 
-## 本地预览
+也可以直接传参一步生成：
 
 ```powershell
-hugo server -D --disableFastRender
+# 1. 新增一篇「探索」教程（自动建文件夹，图片和短视频直接拖进去即可）
+.\new-post.ps1 -Type explore -Slug setup-cursor -Title "Cursor 高效配置教程" -Tags "AI 工具,实用教程"
+
+# 2. 新增一篇「沉淀」精选好文
+.\new-post.ps1 -Type archive -Slug deep-work-notes -Title "深度工作精读笔记" -Tags "思考,工作方法" -SourceUrl "https://example.com"
 ```
 
-打开 `http://localhost:1313/`。请使用 `localhost`（而不是 `127.0.0.1`），否则「复制页面」拉取 `.md` 时会被 CORS 拦住。改完强制刷新一次（Ctrl+F5）。
+### 「探索」教程放图片、短视频和外链的方式
 
-构建产物并清理旧文件：
-
-```powershell
-hugo --minify --cleanDestinationDir
-node scripts/check-links.mjs public
-```
-
-`public/` 已加入 `.gitignore`，不要提交。`hugo server` 默认在内存里预览，不会更新这份目录。
-
-## 内容布局与 URL
-
-| 中文 URL | 英文 URL | 内容 |
-|----------|----------|------|
-| `/` | `/en/` | 首页（hero + 四张入口卡片） |
-| `/about/` | `/en/about/` | 关于 |
-| `/projects/` | `/en/projects/` | 项目 |
-| `/docs/` | `/en/docs/` | 笔记（带左侧目录） |
-| `/blog/` | `/en/blog/` | 随笔：常用网站 / 技术书籍 / 其它 |
-
-- 中文：`content/zh-cn/`；英文：`content/en/`。
-- 笔记是 `docs/`，随笔是 `blog/`，两边的相对路径尽量保持一致，语言切换才能落到对应页。
-- 写作约定见 <https://forever-funny.github.io/docs/writing-guide/>。
-
-## 新增内容
-
-```powershell
-hugo new content/zh-cn/docs/example-topic/overview.md
-```
-
-front matter 至少写 `title`，可用 `weight` 控制侧栏顺序。每级目录放一个 `_index.md` 作为菜单节点。
-
-> 正文里可用的 `hx:` 工具类只包括主题已编译的那些。需要新样式时写进 `assets/css/custom.css` 的语义类（例如 `site-hero-actions`），不要依赖未编译的 Tailwind 类。
-
-## 品牌资源
-
-FF 字标、favicon、PWA 图标和 1200×630 分享图由同一套几何坐标生成：
-
-```powershell
-python scripts/gen-brand-assets.py
-```
-
-需要 Pillow。输出覆盖 `static/images/logo*.svg`、`static/images/og.png`、根目录 favicon 系列与 `static/site.webmanifest`。
-
-## 附件与体积
-
-站点不再托管 PDF / Word 等大文件，`static/files/` 已移除；技术书籍页只保留书目。历史 PDF 仍存在于 git 历史中，clone 体积不会因此变小；如需彻底瘦身需单独重写历史。
-
-## 发布到 GitHub Pages
-
-仓库已预置 [`.github/workflows/pages.yml`](.github/workflows/pages.yml)：
-
-1. 推送到 `main`
-2. Settings → Pages → Source 选 **GitHub Actions**
-3. 构建阶段会执行 `hugo --printPathWarnings` 和 `node scripts/check-links.mjs ./public`，有内链 404 会直接失败
-
-网络不稳时可用重试脚本（以脚本所在目录为仓库根，失败按间隔重试直至成功）：
-
-```bash
-./git-retry.sh push          # 默认: git push -u origin HEAD
-./git-retry.sh pull          # 默认: git pull
-```
-
-环境变量：`GIT_RETRY_INTERVAL`（秒，默认 1）、`GIT_REMOTE`（push 无参时默认 `origin`）。
-
-## 目录结构（摘要）
+每篇教程是一个独立文件夹（例如 `content/zh-cn/explore/register-gmail/`）：
 
 ```text
-forever-funny/
-├── .github/workflows/pages.yml
-├── archetypes/default.md
-├── assets/css/custom.css        # 主色、阅读宽度、标题对齐、hero 间距
-├── content/
-│   ├── zh-cn/                  # 首页、关于、项目、docs、blog
-│   └── en/
-├── layouts/
-│   ├── 404.html                # 双语 404，带站点导航
-│   └── robots.txt              # 含 Sitemap
-├── scripts/
-│   ├── check-links.mjs         # 构建产物内链检查（CI 也用）
-│   └── gen-brand-assets.py     # 生成 FF 图标与分享图
-├── static/images/              # logo、og 分享图、插图
-├── _vendor/                    # Hextra module 缓存
-├── git-retry.sh
-├── hugo.toml
-├── go.mod / go.sum
-└── README.md
+content/zh-cn/explore/register-gmail/
+├── index.md      # 教程正文
+├── cover.png     # 可选：卡片封面图（在 front matter 写 cover: cover.png）
+├── step1.png     # 截图：正文直接写 ![说明](step1.png)，点击可全屏放大
+└── demo.mp4      # 短视频：正文写 {{< clip src="demo.mp4" caption="演示（6秒）" >}}
+```
+
+- 在 front matter 中加 `links:` 列表，教程顶部就会自动出现**直达入口胶囊**。
+- 正文写 `- [ ] 步骤内容` 会自动变成读者可直接勾选的**互动清单**。
+
+### 「沉淀」好文常用字段
+
+每篇沉淀是 `content/zh-cn/blog/` 下的单个 `.md` 文件，支持以下字段：
+
+- `tags`：标签列表（决定「时间 → 标签」二级分组与筛选）
+- `author` / `source` / `sourceUrl`：作者、来源与原文直达外链
+- `featured: true`：标记为「精选」（可在列表页一键开启「仅看精选」）
+- `takeaways`：2~3 条核心摘录，会高亮展示在文章顶部，方便日后快速复习
+
+### 「时间线」补充年度事件
+
+直接编辑 [data/timeline_zh.yaml](data/timeline_zh.yaml)（英文为 [data/timeline_en.yaml](data/timeline_en.yaml)），按年份增删 `events` 即可。
+
+---
+
+## 本地预览与发布检查
+
+```powershell
+# 本地实时预览（http://localhost:1313/）
+.\serve-local.ps1
+
+# 生产构建 + 断链检查
+hugo --minify --cleanDestinationDir
+node scripts/check-links.mjs public
 ```

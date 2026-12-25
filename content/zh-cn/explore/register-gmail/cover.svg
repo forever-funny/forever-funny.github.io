@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="50%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="480" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#f0f9ff" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="pill" x1="0" y1="0" x2="180" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="420" fill="url(#bg)"/>
+  <circle cx="130" cy="80" r="140" fill="#7dd3fc" fill-opacity="0.35"/>
+  <circle cx="690" cy="360" r="170" fill="#93c5fd" fill-opacity="0.35"/>
+  <rect x="160" y="76" width="480" height="268" rx="24" fill="url(#card)" stroke="#ffffff" stroke-width="2"/>
+  <rect x="200" y="114" width="64" height="64" rx="16" fill="url(#pill)"/>
+  <path d="M214 134l18 14 18-14M216 132h32a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4h-32a4 4 0 0 1-4-4v-20a4 4 0 0 1 4-4Z" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="284" y="122" width="210" height="18" rx="9" fill="#0f172a" fill-opacity="0.82"/>
+  <rect x="284" y="152" width="290" height="12" rx="6" fill="#64748b" fill-opacity="0.38"/>
+  <rect x="200" y="206" width="400" height="40" rx="12" fill="#e0f2fe" stroke="#7dd3fc" stroke-opacity="0.5"/>
+  <rect x="218" y="220" width="160" height="12" rx="6" fill="#0284c7" fill-opacity="0.45"/>
+  <rect x="200" y="264" width="168" height="42" rx="21" fill="url(#pill)"/>
+  <rect x="242" y="280" width="84" height="10" rx="5" fill="#ffffff"/>
+  <rect x="384" y="264" width="216" height="42" rx="12" fill="#ffffff" fill-opacity="0.8" stroke="#bae6fd"/>
+  <rect x="404" y="280" width="130" height="10" rx="5" fill="#94a3b8" fill-opacity="0.5"/>
+</svg>

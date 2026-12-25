@@ -1,10 +1,10 @@
 {
-  "name": "Forever Funny",
-  "short_name": "Forever",
+  "name": "个人主页",
+  "short_name": "个人主页",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#c6570d",
+  "background_color": "#f2f8fd",
+  "theme_color": "#38bdf8",
   "icons": [
     {
       "src": "android-chrome-192x192.png",

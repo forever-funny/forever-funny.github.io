@@ -1,0 +1,244 @@
+{{- $page := . -}}
+{{- $isZh := eq $page.Site.Language.Lang "zh-cn" -}}
+{{- $kind := cond (eq $page.Section "explore") "explore" "archive" -}}
+{{- $isExplore := eq $kind "explore" -}}
+{{- $untagged := T "ffUntagged" | default "未分类" -}}
+{{- $pages := $page.RegularPagesRecursive.ByDate.Reverse -}}
+
+{{- $entries := slice -}}
+{{- $hasFeaturedAny := false -}}
+{{- range $idx, $p := $pages -}}
+  {{- $id := printf "ff-entry-%d" $idx -}}
+  {{- $slug := "" -}}
+  {{- with $p.File -}}
+    {{- $base := .ContentBaseName -}}
+    {{- if eq $base "index" -}}
+      {{- $slug = path.Base (strings.TrimSuffix "/" (replace .Dir "\\" "/")) -}}
+    {{- else -}}
+      {{- $slug = $base -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $slug = urlize $p.Title -}}
+  {{- end -}}
+
+  {{- $year := cond $p.Date.IsZero (cond $isZh "未归档" "Undated") ($p.Date.Format "2006") -}}
+  {{- $dateIso := cond $p.Date.IsZero "" ($p.Date.Format "2006-01-02") -}}
+  {{- $dateDisplay := cond $p.Date.IsZero "" (partial "utils/format-date" $p.Date) -}}
+  {{- $tags := $p.Params.tags | default (slice $untagged) -}}
+  {{- if eq (len $tags) 0 -}}
+    {{- $tags = slice $untagged -}}
+  {{- end -}}
+  {{- $desc := partial "utils/page-description" $p -}}
+
+  {{/* Resolve optional cover image & short video clip */}}
+  {{- $coverUrl := "" -}}
+  {{- with $p.Params.cover -}}
+    {{- $c := . -}}
+    {{- if or (strings.HasPrefix $c "http://") (strings.HasPrefix $c "https://") (strings.HasPrefix $c "/") -}}
+      {{- $coverUrl = $c -}}
+    {{- else -}}
+      {{- with $p.Resources.Get $c -}}
+        {{- $coverUrl = .RelPermalink -}}
+      {{- else -}}
+        {{- $coverUrl = $c | relURL -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $videoUrl := "" -}}
+  {{- with $p.Params.video -}}
+    {{- $v := . -}}
+    {{- if or (strings.HasPrefix $v "http://") (strings.HasPrefix $v "https://") (strings.HasPrefix $v "/") -}}
+      {{- $videoUrl = $v -}}
+    {{- else -}}
+      {{- with $p.Resources.Get $v -}}
+        {{- $videoUrl = .RelPermalink -}}
+      {{- else -}}
+        {{- $videoUrl = $v | relURL -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $contentStr := printf "%s" $p.Content -}}
+  {{- $hasImages := or (ne $coverUrl "") (strings.Contains $contentStr "<img ") (gt (len ($p.Resources.ByType "image")) 0) -}}
+  {{- $hasVideo := or (ne $videoUrl "") (strings.Contains $contentStr "<video") (gt (len ($p.Resources.Match "*.mp4")) 0) (gt (len ($p.Resources.Match "*.webm")) 0) -}}
+  {{- $links := $p.Params.links | default (slice) -}}
+  {{- $hasLinks := gt (len $links) 0 -}}
+
+  {{- $featured := $p.Params.featured | default false -}}
+  {{- if $featured }}{{ $hasFeaturedAny = true }}{{ end -}}
+  {{- $readMin := $p.Params.readTime | default (cond (gt $p.ReadingTime 0) $p.ReadingTime 1) -}}
+  {{- $takeaways := $p.Params.takeaways | default (slice) -}}
+
+  {{- $entries = $entries | append (dict
+    "id" $id
+    "slug" $slug
+    "title" $p.Title
+    "url" $p.RelPermalink
+    "year" $year
+    "date" $dateIso
+    "dateDisplay" $dateDisplay
+    "tags" $tags
+    "description" $desc
+    "cover" $coverUrl
+    "video" $videoUrl
+    "hasImages" $hasImages
+    "hasVideo" $hasVideo
+    "hasLinks" $hasLinks
+    "difficulty" ($p.Params.difficulty | default "")
+    "duration" ($p.Params.duration | default "")
+    "author" ($p.Params.author | default "")
+    "source" ($p.Params.source | default "")
+    "sourceUrl" ($p.Params.sourceUrl | default "")
+    "featured" $featured
+    "readMinutes" $readMin
+    "takeaways" $takeaways
+  ) -}}
+{{- end -}}
+
+{{- $searchPlaceholder := cond $isExplore
+  (T "ffFilterExplorePlaceholder" | default "搜教程关键词、工具名或问题...")
+  (T "ffFilterArchivePlaceholder" | default "搜文章标题、作者、来源或核心要点...")
+-}}
+
+{{- $payload := dict
+  "kind" $kind
+  "lang" $page.Site.Language.Lang
+  "sectionTitle" $page.Title
+  "entries" $entries
+  "i18n" (dict
+    "groupTimeTag" (T "ffGroupTimeTag" | default "时间 → 标签")
+    "groupTagTime" (T "ffGroupTagTime" | default "标签 → 时间")
+    "groupFlat" (T "ffGroupFlat" | default "按时间平铺")
+    "allYears" (T "ffFilterAllYears" | default "全部年份")
+    "allTags" (T "ffFilterAllTags" | default "全部标签")
+    "reset" (T "ffFilterReset" | default "重置筛选")
+    "countTpl" (T "ffFilterCount" | default "显示 %d / %d 条")
+    "empty" (T "ffFilterEmpty" | default "没有符合当前筛选条件的内容")
+    "untagged" $untagged
+    "quickRead" (T "ffQuickRead" | default "开始阅读")
+    "viewGuide" (T "ffViewGuide" | default "查看教程")
+    "shareGuide" (T "ffShareGuide" | default "分享链接")
+    "shareCopied" (T "ffShareCopied" | default "已复制分享链接 ✓")
+    "mediaHasImg" (T "ffMediaHasImg" | default "含图文")
+    "mediaHasVideo" (T "ffMediaHasVideo" | default "含短视频")
+    "mediaHasLinks" (T "ffMediaHasLinks" | default "含直达链接")
+    "featuredBadge" (T "ffFeaturedBadge" | default "精选")
+    "sourceOriginal" (T "ffSourceOriginal" | default "原文链接")
+    "readMinutesTpl" (T "ffReadMinutes" | default "约 %d 分钟")
+    "yearSuffix" (cond $isZh "年" "")
+    "itemsUnit" (cond $isZh "条" "items")
+  )
+-}}
+
+{{ partial "sidebar.html" (dict "context" $page "disableSidebar" true) }}
+
+<main id="content" class="ff-page-shell ff-collection-shell ff-collection--{{ $kind }}" data-ff-collection data-ff-kind="{{ $kind }}">
+  {{/* Section Header with Mode Identity */}}
+  <header class="ff-collection-head ff-reveal" style="--ff-delay: 0ms;">
+    <div class="ff-collection-head-top">
+      <div>
+        <div class="ff-hero-badge">
+          <span class="ff-hero-badge-dot" aria-hidden="true"></span>
+          <span>
+            {{- if $isExplore -}}
+              {{ if $isZh }}实操教程库 · 图文 / 短视频 / 一键分享{{ else }}Practical Guides · Media & One-Click Share{{ end }}
+            {{- else -}}
+              {{ if $isZh }}精选阅读室 · 技术 / 生活 / 思考沉淀{{ else }}Reading Room · Curated Articles & Notes{{ end }}
+            {{- end -}}
+          </span>
+        </div>
+        <h1 class="ff-page-title">{{ $page.Title }}</h1>
+        {{- if $page.Content -}}
+          <div class="ff-collection-intro">{{ $page.Content }}</div>
+        {{- else if $page.Description -}}
+          <p class="ff-collection-intro">{{ $page.Description }}</p>
+        {{- end -}}
+      </div>
+      <div class="ff-collection-count-pill" data-ff-col-count>
+        {{ printf (T "ffFilterCount" | default "显示 %d / %d 条") (len $entries) (len $entries) }}
+      </div>
+    </div>
+  </header>
+
+  {{/* Frosted-Glass Multi-Dimensional Filter & Grouping Panel */}}
+  <section class="ff-glass-card ff-filter-panel ff-reveal" style="--ff-delay: 50ms;" aria-label="{{ if $isZh }}分组与筛选{{ else }}Group and filter{{ end }}">
+    <div class="ff-filter-top-row">
+      <div class="ff-filter-left-controls">
+        {{/* Grouping Mode Segmented Control */}}
+        <div class="ff-mode-switch" role="tablist" aria-label="{{ if $isZh }}分组方式{{ else }}Grouping mode{{ end }}">
+          <button type="button" role="tab" class="ff-mode-btn" data-ff-group-mode="time-tag" aria-selected="true" data-active="true">
+            {{ T "ffGroupTimeTag" | default "时间 → 标签" }}
+          </button>
+          <button type="button" role="tab" class="ff-mode-btn" data-ff-group-mode="tag-time" aria-selected="false" data-active="false">
+            {{ T "ffGroupTagTime" | default "标签 → 时间" }}
+          </button>
+          <button type="button" role="tab" class="ff-mode-btn" data-ff-group-mode="flat" aria-selected="false" data-active="false">
+            {{ T "ffGroupFlat" | default "按时间平铺" }}
+          </button>
+        </div>
+
+        {{/* Archive-specific: Featured Only quick filter toggle */}}
+        {{- if and (not $isExplore) $hasFeaturedAny -}}
+          <button type="button" class="ff-featured-toggle" data-ff-featured-toggle aria-pressed="false">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5Z" />
+            </svg>
+            <span>{{ T "ffFilterFeaturedOnly" | default "仅看精选" }}</span>
+          </button>
+        {{- end -}}
+      </div>
+
+      {{/* Instant Inline Keyword Search + Reset */}}
+      <div class="ff-filter-search-wrap">
+        <div class="ff-filter-input-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="search"
+            class="ff-filter-input"
+            data-ff-col-search
+            placeholder="{{ $searchPlaceholder }}"
+            aria-label="{{ $searchPlaceholder }}"
+            autocomplete="off"
+          />
+        </div>
+        <button type="button" class="ff-filter-reset" data-ff-col-reset hidden>
+          {{ T "ffFilterReset" | default "重置筛选" }}
+        </button>
+      </div>
+    </div>
+
+    {{/* Year Filter Row */}}
+    <div class="ff-filter-row" data-ff-year-row>
+      <span class="ff-filter-row-label">{{ if $isZh }}年份{{ else }}Year{{ end }}</span>
+      <div class="ff-filter-pills" data-ff-year-pills></div>
+    </div>
+
+    {{/* Tag Filter Row */}}
+    <div class="ff-filter-row" data-ff-tag-row>
+      <span class="ff-filter-row-label">{{ if $isZh }}标签{{ else }}Tags{{ end }}</span>
+      <div class="ff-filter-pills" data-ff-tag-pills></div>
+    </div>
+  </section>
+
+  {{/* Grouped / Filtered Output Container */}}
+  <section class="ff-collection-results" data-ff-col-results aria-live="polite">
+    <noscript>
+      <div class="ff-col-grid">
+        {{- range $pages -}}
+          <a href="{{ .RelPermalink }}" class="ff-glass-card ff-col-card">
+            <h2 class="ff-col-card-title">{{ .Title }}</h2>
+            {{- with partial "utils/page-description" . -}}
+              <p class="ff-col-card-desc">{{ . }}</p>
+            {{- end -}}
+          </a>
+        {{- end -}}
+      </div>
+    </noscript>
+  </section>
+
+  <script type="application/json" id="ff-collection-data">{{ $payload | jsonify | safeJS }}</script>
+</main>

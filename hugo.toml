@@ -1,15 +1,16 @@
 baseURL = 'https://forever-funny.github.io/'
-title = 'Forever Funny'
+title = '个人主页'
 defaultContentLanguage = 'zh-cn'
 defaultContentLanguageInSubdir = false
 enableGitInfo = true
 enableRobotsTXT = true
+disableHugoGeneratorInject = true
 
 [module]
   [[module.imports]]
     path = 'github.com/imfing/hextra'
 
-# AI / Markdown 可读输出（Hextra 已定义 outputFormats.llms / markdown）
+# AI / Markdown 可读输出
 [outputs]
   home = ['html', 'llms', 'rss']
   page = ['html', 'markdown']
@@ -19,22 +20,22 @@ enableRobotsTXT = true
   label = '中文'
   locale = 'zh-cn'
   weight = 1
-  title = 'Forever Funny'
+  title = '个人主页'
   contentDir = 'content/zh-cn'
 
 [languages.zh-cn.params]
-  description = 'Forever Funny：技术笔记、项目与随笔。'
+  description = '个人时间线、技术探索与内容沉淀。'
   dateFormat = '2006年1月2日'
 
 [languages.en]
   label = 'English'
   locale = 'en'
   weight = 2
-  title = 'Forever Funny'
+  title = 'Personal Site'
   contentDir = 'content/en'
 
 [languages.en.params]
-  description = 'Forever Funny: tech notes, projects, and essays.'
+  description = 'Personal timeline, exploration notes, and essays.'
   dateFormat = 'January 2, 2006'
 
 [markup]
@@ -52,40 +53,30 @@ enableRobotsTXT = true
     pageRef = '/'
     weight = 1
   [[languages.zh-cn.menu.main]]
-    name = '关于'
-    pageRef = '/about'
+    name = '时间线'
+    pageRef = '/timeline'
     weight = 2
   [[languages.zh-cn.menu.main]]
-    name = '项目'
-    pageRef = '/projects'
+    name = '探索'
+    pageRef = '/explore'
     weight = 3
   [[languages.zh-cn.menu.main]]
-    name = '笔记'
-    pageRef = '/docs'
+    name = '沉淀'
+    pageRef = '/blog'
     weight = 4
   [[languages.zh-cn.menu.main]]
-    name = '随笔'
-    pageRef = '/blog'
-    weight = 5
-  [[languages.zh-cn.menu.main]]
     name = 'Search'
-    weight = 6
+    weight = 5
     [languages.zh-cn.menu.main.params]
       type = 'search'
   [[languages.zh-cn.menu.main]]
-    name = 'GitHub'
-    url = 'https://github.com/forever-funny/forever-funny.github.io'
-    weight = 7
-    [languages.zh-cn.menu.main.params]
-      icon = 'github'
-  [[languages.zh-cn.menu.main]]
     name = 'Theme'
-    weight = 8
+    weight = 6
     [languages.zh-cn.menu.main.params]
       type = 'theme-toggle'
   [[languages.zh-cn.menu.main]]
     name = 'Language'
-    weight = 9
+    weight = 7
     [languages.zh-cn.menu.main.params]
       type = 'language-switch'
 
@@ -95,40 +86,30 @@ enableRobotsTXT = true
     pageRef = '/'
     weight = 1
   [[languages.en.menu.main]]
-    name = 'About'
-    pageRef = '/about'
+    name = 'Timeline'
+    pageRef = '/timeline'
     weight = 2
   [[languages.en.menu.main]]
-    name = 'Projects'
-    pageRef = '/projects'
+    name = 'Explore'
+    pageRef = '/explore'
     weight = 3
-  [[languages.en.menu.main]]
-    name = 'Tech notes'
-    pageRef = '/docs'
-    weight = 4
   [[languages.en.menu.main]]
     name = 'Notes'
     pageRef = '/blog'
-    weight = 5
+    weight = 4
   [[languages.en.menu.main]]
     name = 'Search'
-    weight = 6
+    weight = 5
     [languages.en.menu.main.params]
       type = 'search'
   [[languages.en.menu.main]]
-    name = 'GitHub'
-    url = 'https://github.com/forever-funny/forever-funny.github.io'
-    weight = 7
-    [languages.en.menu.main.params]
-      icon = 'github'
-  [[languages.en.menu.main]]
     name = 'Theme'
-    weight = 8
+    weight = 6
     [languages.en.menu.main.params]
       type = 'theme-toggle'
   [[languages.en.menu.main]]
     name = 'Language'
-    weight = 9
+    weight = 7
     [languages.en.menu.main.params]
       type = 'language-switch'
 
@@ -136,7 +117,7 @@ enableRobotsTXT = true
   images = ['images/og.png']
   displayUpdatedDate = true
   [params.navbar]
-    displayTitle = true
+    displayTitle = false
     displayLogo = true
     width = 'normal'
     [params.navbar.logo]
@@ -151,22 +132,17 @@ enableRobotsTXT = true
     displayCopyright = true
     displayPoweredBy = false
   [params.editURL]
-    enable = true
-    base = 'https://github.com/forever-funny/forever-funny.github.io/edit/main/'
+    enable = false
   [params.search]
     enable = true
-  # 公告条：需要时取消注释
-  # [params.banner]
-  #   key = 'announcement-1'
-  #   message = '站点公告，支持 [Markdown](/docs/) 链接。'
   [params.page]
     displayPagination = true
     [params.page.contextMenu]
       enable = true
   [params.blog]
     [params.blog.list]
-      displayTags = false
-      pagerSize = 10
+      displayTags = true
+      pagerSize = 50
 
 [taxonomies]
   tag = 'tags'

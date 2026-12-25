@@ -1,0 +1,42 @@
+{{- /* Short tutorial video clip shortcode:
+     Usage: {{< clip src="demo.mp4" poster="cover.png" caption="操作演示（6秒）" >}}
+     Resolves Page Bundle files next to index.md first, then static paths. */ -}}
+{{- $src := .Get "src" | default (.Get 0) -}}
+{{- $poster := .Get "poster" | default "" -}}
+{{- $caption := .Get "caption" | default "" -}}
+{{- $loop := ne (.Get "loop") "false" -}}
+{{- $muted := ne (.Get "muted") "false" -}}
+
+{{- if and $src (not (or (strings.HasPrefix $src "http://") (strings.HasPrefix $src "https://") (strings.HasPrefix $src "/"))) -}}
+  {{- with .Page.Resources.Get $src -}}
+    {{- $src = .RelPermalink -}}
+  {{- else -}}
+    {{- $src = $src | relURL -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if and $poster (not (or (strings.HasPrefix $poster "http://") (strings.HasPrefix $poster "https://") (strings.HasPrefix $poster "/"))) -}}
+  {{- with .Page.Resources.Get $poster -}}
+    {{- $poster = .RelPermalink -}}
+  {{- else -}}
+    {{- $poster = $poster | relURL -}}
+  {{- end -}}
+{{- end -}}
+
+<figure class="ff-clip-figure">
+  <div class="ff-clip-frame">
+    <video
+      class="ff-clip-video"
+      src="{{ $src }}"
+      {{- with $poster }} poster="{{ . }}"{{ end }}
+      controls
+      playsinline
+      preload="metadata"
+      {{- if $loop }} loop{{ end }}
+      {{- if $muted }} muted{{ end }}
+    ></video>
+  </div>
+  {{- with $caption -}}
+    <figcaption class="ff-media-caption">{{ . }}</figcaption>
+  {{- end -}}
+</figure>

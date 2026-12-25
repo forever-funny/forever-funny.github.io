@@ -5,18 +5,21 @@
 {{- $logoLink := .Site.Params.navbar.logo.link | default .Site.Home.RelPermalink -}}
 {{- $logoWidth := .Site.Params.navbar.logo.width | default "28" -}}
 {{- $logoHeight := .Site.Params.navbar.logo.height | default "28" -}}
-{{- $displayTitle := (.Site.Params.navbar.displayTitle | default true) -}}
+{{- $displayTitle := true -}}
+{{- if isset .Site.Params.navbar "displaytitle" -}}
+  {{- $displayTitle = .Site.Params.navbar.displayTitle -}}
+{{- end -}}
 
 <div class="hextra-nav-container ff-nav-wrapper hx:print:hidden" id="ffNavWrapper" data-scrolled="false">
   <nav class="ff-nav-capsule" aria-label="Main navigation">
     <div class="ff-nav-capsule-bg" aria-hidden="true"></div>
 
     {{/* Brand Logo with subtle glass highlight frame */}}
-    <a class="ff-brand-link" href="{{ $logoLink }}">
+    <a class="ff-brand-link" href="{{ $logoLink }}" aria-label="{{ .Site.Title }}">
       {{- if (.Site.Params.navbar.displayLogo | default true) -}}
         <span class="ff-brand-logo-shell">
-          <img class="hx:block hx:dark:hidden" src="{{ $logoPath | relURL }}" alt="{{ cond $displayTitle `Logo` .Site.Title }}" height="{{ $logoHeight }}" width="{{ $logoWidth }}" />
-          <img class="hx:hidden hx:dark:block" src="{{ $logoDarkPath | relURL }}" alt="{{ cond $displayTitle `Dark Logo` .Site.Title }}" height="{{ $logoHeight }}" width="{{ $logoWidth }}" />
+          <img class="ff-logo-light hx:block hx:dark:hidden" src="{{ $logoPath | relURL }}?v=3" alt="{{ cond $displayTitle `Logo` .Site.Title }}" height="{{ $logoHeight }}" width="{{ $logoWidth }}" />
+          <img class="ff-logo-dark hx:hidden hx:dark:block" src="{{ $logoDarkPath | relURL }}?v=3" alt="{{ cond $displayTitle `Dark Logo` .Site.Title }}" height="{{ $logoHeight }}" width="{{ $logoWidth }}" />
         </span>
       {{- end -}}
       {{- if $displayTitle -}}

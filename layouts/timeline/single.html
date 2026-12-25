@@ -1,0 +1,167 @@
+{{ define "main" }}
+  {{- $isZh := eq .Site.Language.Lang "zh-cn" -}}
+  {{- $timeline := cond $isZh hugo.Data.timeline_zh hugo.Data.timeline_en -}}
+  {{- $totalYears := len $timeline -}}
+  {{- $totalEvents := 0 -}}
+  {{- range $timeline -}}
+    {{- $totalEvents = add $totalEvents (len .events) -}}
+  {{- end -}}
+
+  {{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
+
+  <main id="content" class="ff-page-shell ff-timeline-shell" data-ff-timeline>
+    {{/* Compact Personal Intro Header (replaces standalone About page) */}}
+    <section class="ff-glass-card ff-timeline-intro ff-reveal" style="--ff-delay: 0ms;">
+      <div class="ff-timeline-intro-main">
+        <div class="ff-hero-badge">
+          <span class="ff-hero-badge-dot" aria-hidden="true"></span>
+          <span>{{ if $isZh }}个人简介 · 年度轨迹{{ else }}Profile · Year by Year{{ end }}</span>
+        </div>
+        <h1 class="ff-page-title">{{ .Title }}</h1>
+        <div class="ff-timeline-intro-copy">
+          {{ .Content }}
+        </div>
+      </div>
+
+      <div class="ff-timeline-stats" aria-label="{{ if $isZh }}时间线概览{{ else }}Timeline stats{{ end }}">
+        <div class="ff-stat-chip">
+          <span class="ff-stat-value">{{ $totalYears }}</span>
+          <span class="ff-stat-label">{{ if $isZh }}个年份{{ else }}Years{{ end }}</span>
+        </div>
+        <div class="ff-stat-chip">
+          <span class="ff-stat-value">{{ $totalEvents }}</span>
+          <span class="ff-stat-label">{{ if $isZh }}条记录{{ else }}Events{{ end }}</span>
+        </div>
+      </div>
+    </section>
+
+    {{/* Interactive Year Selector Rail */}}
+    <section class="ff-timeline-nav-wrap ff-reveal" style="--ff-delay: 70ms;" aria-label="{{ if $isZh }}按年份切换{{ else }}Select year{{ end }}">
+      <div class="ff-timeline-nav-bar">
+        <button
+          type="button"
+          class="ff-timeline-step-btn"
+          data-ff-year-prev
+          aria-label="{{ T "ffTimelinePrevYear" | default "上一年" }}"
+          title="{{ T "ffTimelinePrevYear" | default "上一年" }}"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+
+        <div class="ff-timeline-years" role="tablist" aria-label="{{ if $isZh }}年份列表{{ else }}Years{{ end }}">
+          {{- range $idx, $entry := $timeline -}}
+            <button
+              type="button"
+              role="tab"
+              class="ff-year-pill"
+              id="ff-tab-y-{{ $entry.year }}"
+              aria-controls="ff-panel-y-{{ $entry.year }}"
+              aria-selected="{{ if eq $idx 0 }}true{{ else }}false{{ end }}"
+              data-ff-year-btn="{{ $entry.year }}"
+              data-active="{{ if eq $idx 0 }}true{{ else }}false{{ end }}"
+            >
+              <span class="ff-year-pill-num">{{ $entry.year }}</span>
+              <span class="ff-year-pill-count">{{ len $entry.events }}</span>
+            </button>
+          {{- end -}}
+        </div>
+
+        <button
+          type="button"
+          class="ff-timeline-step-btn"
+          data-ff-year-next
+          aria-label="{{ T "ffTimelineNextYear" | default "下一年" }}"
+          title="{{ T "ffTimelineNextYear" | default "下一年" }}"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+
+        <span class="ff-timeline-nav-divider" aria-hidden="true"></span>
+
+        <button
+          type="button"
+          class="ff-year-all-btn"
+          data-ff-year-all
+          aria-pressed="false"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="7" height="7" x="3" y="3" rx="1.5" />
+            <rect width="7" height="7" x="14" y="3" rx="1.5" />
+            <rect width="7" height="7" x="14" y="14" rx="1.5" />
+            <rect width="7" height="7" x="3" y="14" rx="1.5" />
+          </svg>
+          <span>{{ T "ffTimelineAllYears" | default "全部年份" }}</span>
+        </button>
+      </div>
+    </section>
+
+    {{/* Year Panels & Event Cards */}}
+    <section class="ff-timeline-stage" data-ff-timeline-stage>
+      {{- range $idx, $entry := $timeline -}}
+        <article
+          class="ff-year-panel"
+          id="ff-panel-y-{{ $entry.year }}"
+          role="tabpanel"
+          aria-labelledby="ff-tab-y-{{ $entry.year }}"
+          data-ff-year-panel="{{ $entry.year }}"
+          data-active="{{ if eq $idx 0 }}true{{ else }}false{{ end }}"
+          {{ if ne $idx 0 }}hidden{{ end }}
+        >
+          <header class="ff-year-panel-head">
+            <div class="ff-year-panel-title-group">
+              <span class="ff-year-display" aria-hidden="true">{{ $entry.year }}</span>
+              <div>
+                <div class="ff-year-meta-row">
+                  <span class="ff-bento-badge">
+                    {{ printf (T "ffTimelineEventsCount" | default "%d events") (len $entry.events) }}
+                  </span>
+                </div>
+                {{- with $entry.headline -}}
+                  <h2 class="ff-year-headline">{{ . }}</h2>
+                {{- end -}}
+                {{- with $entry.summary -}}
+                  <p class="ff-year-summary">{{ . }}</p>
+                {{- end -}}
+              </div>
+            </div>
+          </header>
+
+          <div class="ff-event-rail">
+            {{- range $eIdx, $ev := $entry.events -}}
+              <div class="ff-event-row" style="--ff-delay: {{ mul $eIdx 60 }}ms;">
+                <div class="ff-event-node-col" aria-hidden="true">
+                  <span class="ff-event-node"></span>
+                </div>
+                <div class="ff-glass-card ff-event-card">
+                  <div class="ff-event-meta">
+                    {{- with $ev.date -}}
+                      <span class="ff-event-date">{{ . }}</span>
+                    {{- end -}}
+                    {{- with $ev.tag -}}
+                      <span class="ff-event-tag">{{ . }}</span>
+                    {{- end -}}
+                  </div>
+                  <h3 class="ff-event-title">{{ $ev.title }}</h3>
+                  {{- with $ev.summary -}}
+                    <p class="ff-event-summary">{{ . }}</p>
+                  {{- end -}}
+                  {{- with $ev.highlights -}}
+                    <ul class="ff-event-highlights">
+                      {{- range . -}}
+                        <li>{{ . }}</li>
+                      {{- end -}}
+                    </ul>
+                  {{- end -}}
+                </div>
+              </div>
+            {{- end -}}
+          </div>
+        </article>
+      {{- end -}}
+    </section>
+  </main>
+{{ end }}
