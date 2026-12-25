@@ -1,0 +1,63 @@
+{{- /* Global ambient backdrop, reading progress hairline, scroll-to-top capsule & Spotlight Command Palette */ -}}
+
+<div id="ffAmbientBackdrop" class="ff-ambient-backdrop" aria-hidden="true">
+  <div class="ff-ambient-orb ff-ambient-orb--warm"></div>
+  <div class="ff-ambient-orb ff-ambient-orb--cool"></div>
+</div>
+
+<div class="ff-reading-progress" id="ffReadingProgress" aria-hidden="true">
+  <div class="ff-reading-progress-fill" id="ffReadingProgressFill"></div>
+</div>
+
+<button
+  type="button"
+  id="ffFabTop"
+  class="ff-fab-top"
+  aria-label="{{ T "ffBackToTopShort" | default "返回顶部" }}"
+>
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 19V5" />
+    <path d="m5 12 7-7 7 7" />
+  </svg>
+  <span>{{ T "ffBackToTopShort" | default "返回顶部" }}</span>
+</button>
+
+<div
+  id="ffSpotlight"
+  class="ff-spotlight-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-label="{{ T "ffSearchSite" | default "站内搜索" }}"
+  data-open="false"
+  hidden
+>
+  <div class="ff-spotlight-dialog" role="document">
+    <div class="ff-spotlight-header">
+      <svg class="ff-spotlight-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </svg>
+      <input
+        id="ffSpotlightInput"
+        class="ff-spotlight-input"
+        type="search"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="{{ T "ffSpotlightPlaceholder" | default "搜索笔记、项目、随笔或快捷命令..." }}"
+        aria-label="{{ T "ffSpotlightPlaceholder" | default "搜索笔记、项目、随笔或快捷命令..." }}"
+      />
+      <button type="button" id="ffSpotlightClose" class="ff-spotlight-esc" aria-label="Close">ESC</button>
+    </div>
+
+    <div id="ffSpotlightBody" class="ff-spotlight-body" role="listbox"></div>
+
+    <div class="ff-spotlight-footer">
+      <div class="ff-spotlight-hints">
+        <span><kbd>↑</kbd><kbd>↓</kbd>{{ T "ffSpotlightHintSelect" | default "选择" }}</span>
+        <span><kbd>↵</kbd>{{ T "ffSpotlightHintOpen" | default "打开" }}</span>
+        <span><kbd>ESC</kbd>{{ T "ffSpotlightHintClose" | default "关闭" }}</span>
+      </div>
+      <span>{{ site.Title }} Spotlight</span>
+    </div>
+  </div>
+</div>

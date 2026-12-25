@@ -1,0 +1,97 @@
+{{- $page := . -}}
+{{- $iconHeight := 20 -}}
+{{- $logoPath := .Site.Params.navbar.logo.path | default "images/logo.svg" -}}
+{{- $logoDarkPath := .Site.Params.navbar.logo.dark | default $logoPath -}}
+{{- $logoLink := .Site.Params.navbar.logo.link | default .Site.Home.RelPermalink -}}
+{{- $logoWidth := .Site.Params.navbar.logo.width | default "28" -}}
+{{- $logoHeight := .Site.Params.navbar.logo.height | default "28" -}}
+{{- $displayTitle := (.Site.Params.navbar.displayTitle | default true) -}}
+
+<div class="hextra-nav-container ff-nav-wrapper hx:print:hidden" id="ffNavWrapper" data-scrolled="false">
+  <nav class="ff-nav-capsule" aria-label="Main navigation">
+    <div class="ff-nav-capsule-bg" aria-hidden="true"></div>
+
+    {{/* Brand Logo with subtle glass highlight frame */}}
+    <a class="ff-brand-link" href="{{ $logoLink }}">
+      {{- if (.Site.Params.navbar.displayLogo | default true) -}}
+        <span class="ff-brand-logo-shell">
+          <img class="hx:block hx:dark:hidden" src="{{ $logoPath | relURL }}" alt="{{ cond $displayTitle `Logo` .Site.Title }}" height="{{ $logoHeight }}" width="{{ $logoWidth }}" />
+          <img class="hx:hidden hx:dark:block" src="{{ $logoDarkPath | relURL }}" alt="{{ cond $displayTitle `Dark Logo` .Site.Title }}" height="{{ $logoHeight }}" width="{{ $logoWidth }}" />
+        </span>
+      {{- end -}}
+      {{- if $displayTitle -}}
+        <span class="ff-brand-title">{{- .Site.Title -}}</span>
+      {{- end -}}
+    </a>
+
+    {{/* Center Navigation Links with Fluid Sliding Pill Indicator */}}
+    <div class="ff-nav-links" id="ffNavLinks">
+      <div class="ff-nav-indicator" id="ffNavIndicator" aria-hidden="true"></div>
+      {{- $currentPage := . -}}
+      {{- range .Site.Menus.main -}}
+        {{- $menuType := .Params.type | default "" -}}
+        {{- $isIconOnly := and .Params.icon (ne $menuType "link") -}}
+        {{- if or (eq $menuType "search") (eq $menuType "theme-toggle") (eq $menuType "language-switch") $isIconOnly -}}
+          {{- continue -}}
+        {{- end -}}
+        {{- $link := .URL -}}
+        {{- $external := strings.HasPrefix $link "http" -}}
+        {{- with .PageRef -}}
+          {{- if hasPrefix . "/" -}}
+            {{- $link = relLangURL (strings.TrimPrefix "/" .) -}}
+          {{- end -}}
+        {{- end -}}
+        {{- partial "navbar-link.html" (dict "currentPage" $currentPage "link" $link "external" $external "item" . "icon" .Params.icon) -}}
+      {{- end -}}
+    </div>
+
+    {{/* Right Utility Actions: Spotlight Trigger, Icons, Theme, Language, Mobile Menu */}}
+    <div class="ff-nav-actions">
+      {{- range .Site.Menus.main -}}
+        {{- $menuType := .Params.type | default "" -}}
+        {{- if eq $menuType "search" -}}
+          <button
+            type="button"
+            class="ff-spotlight-trigger"
+            data-ff-open-spotlight
+            aria-label="{{ T "ffSearchTrigger" | default "Search" }}"
+            title="{{ T "ffSearchTrigger" | default "Search" }} (⌘K / Ctrl+K)"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <span class="ff-spotlight-trigger-label">{{ T "ffSearchTrigger" | default "Search" }}</span>
+            <kbd data-ff-kbd>Ctrl K</kbd>
+          </button>
+        {{- else if eq $menuType "theme-toggle" -}}
+          {{- partial "theme-toggle.html" (dict "iconHeight" $iconHeight "hideLabel" (not .Params.label) "location" "top" "class" "hx:p-2") -}}
+        {{- else if eq $menuType "language-switch" -}}
+          {{- partial "language-switch" (dict "context" $page "grow" false "hideLabel" (not .Params.label) "iconName" (.Params.icon | default "translate") "iconHeight" $iconHeight "location" "top" "class" "hx:p-2") -}}
+        {{- else if and .Params.icon (ne $menuType "link") -}}
+          {{- $link := .URL -}}
+          {{- $external := strings.HasPrefix $link "http" -}}
+          {{- $rel := cond (eq .Params.icon "mastodon") "noreferrer me" "noreferrer" -}}
+          <a
+            class="ff-nav-icon-btn"
+            {{ if $external }}target="_blank" rel="{{ $rel }}"{{ end }}
+            href="{{ $link }}"
+            title="{{ or (T .Identifier) .Name | safeHTML }}"
+          >
+            {{- partial "utils/icon.html" (dict "name" .Params.icon "attributes" (printf "height=%d" $iconHeight)) -}}
+            <span class="hx:sr-only">{{ or (T .Identifier) .Name | safeHTML }}</span>
+          </a>
+        {{- end -}}
+      {{- end -}}
+
+      <button
+        type="button"
+        aria-label="{{ (T "menu") | default "Menu" }}"
+        aria-expanded="false"
+        class="hextra-hamburger-menu hx:cursor-pointer hx:md:hidden hx:hextra-focus-visible-inset"
+      >
+        {{- partial "utils/icon.html" (dict "name" "hamburger-menu" "attributes" "height=20") -}}
+      </button>
+    </div>
+  </nav>
+</div>

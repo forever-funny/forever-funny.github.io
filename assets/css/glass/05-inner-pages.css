@@ -1,0 +1,432 @@
+/* ==========================================================================
+   05. Inner Pages ("外玻璃、内纯净" Layered Reading Architecture)
+   ========================================================================== */
+
+/* Desktop Sidebar as Floating Frosted Glass Panel */
+@media (min-width: 768px) {
+  .hextra-sidebar-container:not(.hx\:md\:hidden) {
+    top: 5.25rem !important;
+    margin: 1.25rem 0 2rem 1rem;
+    border-radius: var(--ff-radius-lg);
+    background: var(--glass-bg-card);
+    backdrop-filter: var(--glass-blur-md);
+    -webkit-backdrop-filter: var(--glass-blur-md);
+    box-shadow:
+      var(--glass-shadow-card),
+      var(--glass-highlight-top),
+      var(--glass-highlight-inner);
+    overflow: hidden;
+  }
+
+  .hextra-sidebar-container:not(.hx\:md\:hidden) > .hextra-scrollbar {
+    height: auto !important;
+    max-height: calc(100vh - 10.5rem);
+    padding: 1rem !important;
+  }
+
+  /* Bottom theme/language switch strip inside desktop sidebar */
+  .hextra-sidebar-container [data-toggle-animation="show"] {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-color: var(--glass-border-outer) !important;
+    margin: 0 0.75rem !important;
+    padding: 0.75rem 0.25rem !important;
+  }
+
+  .dark .hextra-sidebar-container [data-toggle-animation="show"] {
+    border-color: var(--glass-border) !important;
+  }
+}
+
+/* Mobile Sidebar Drawer Frosted Glass */
+@media (max-width: 767px) {
+  .hextra-sidebar-container {
+    padding-top: 4.5rem !important;
+    background: var(--glass-bg-elevated) !important;
+    backdrop-filter: var(--glass-blur-lg) !important;
+    -webkit-backdrop-filter: var(--glass-blur-lg) !important;
+  }
+
+  .hextra-sidebar-container [data-toggle-animation="show"] {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Sidebar Active & Hover Pills */
+.hextra-sidebar-container .hextra-sidebar-item a {
+  border-radius: 0.65rem !important;
+  padding: 0.48rem 0.75rem !important;
+  transition:
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-spring) !important;
+}
+
+.hextra-sidebar-container .hextra-sidebar-active-item {
+  background: var(--ff-accent-soft) !important;
+  color: var(--ff-accent) !important;
+  box-shadow: inset 0 0 0 1px var(--ff-accent-border);
+}
+
+/* Collapse empty TOC column on standalone pages (Projects / About) so content stays centered */
+.hextra-toc:empty {
+  display: none !important;
+}
+
+/* Right TOC Rail: Subtle Frosted Glass Card + Dynamic Active Indicator */
+.hextra-toc > div {
+  top: 5.25rem !important;
+  margin-top: 1.25rem;
+  padding: 1.15rem 1.15rem 0.75rem !important;
+  margin-right: 0 !important;
+  border-radius: var(--ff-radius-lg);
+  background: var(--glass-bg-card);
+  backdrop-filter: var(--glass-blur-md);
+  -webkit-backdrop-filter: var(--glass-blur-md);
+  box-shadow:
+    var(--glass-shadow-card),
+    var(--glass-highlight-top),
+    var(--glass-highlight-inner);
+  max-height: calc(100vh - 7rem) !important;
+}
+
+.hextra-toc ul {
+  position: relative;
+}
+
+.hextra-toc a {
+  position: relative;
+  border-radius: 0.55rem !important;
+  padding: 0.28rem 0.65rem !important;
+  transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+.hextra-toc a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 3px;
+  border-radius: 9999px;
+  background: var(--ff-accent);
+  box-shadow: 0 0 8px var(--ff-accent-glow);
+  opacity: 0;
+  transform: scaleY(0.35);
+  transition:
+    opacity var(--dur-fast) ease,
+    transform var(--dur-base) var(--ease-spring);
+}
+
+.hextra-toc a.hextra-toc-active {
+  color: var(--ff-accent) !important;
+  font-weight: 600;
+  background: var(--ff-accent-soft);
+}
+
+.hextra-toc a.hextra-toc-active::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.hextra-toc .hx\:sticky.hx\:bottom-0 {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: var(--glass-border-outer) !important;
+  margin-top: 1.25rem !important;
+  padding-top: 0.9rem !important;
+  padding-bottom: 0.5rem !important;
+}
+
+.dark .hextra-toc .hx\:sticky.hx\:bottom-0 {
+  border-color: var(--glass-border) !important;
+}
+
+/* Center Reading Canvas ("内纯净" — Crisp, High-Contrast, Distraction-Free) */
+article > main#content {
+  position: relative;
+  margin-top: 1rem;
+  margin-bottom: 2.5rem;
+  padding-top: 1.75rem !important;
+  padding-bottom: 2.75rem !important;
+  border-radius: var(--ff-radius-lg);
+  background: var(--glass-bg-reading-frame);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  box-shadow:
+    var(--glass-shadow-card),
+    var(--glass-highlight-top);
+}
+
+@media (max-width: 767px) {
+  article > main#content {
+    margin: 0.5rem 0.65rem 2rem;
+    padding: 1.25rem 1.15rem 2rem !important;
+    border-radius: var(--ff-radius-md);
+  }
+}
+
+/* Prose readability refinement */
+main#content .content p,
+main#content .content li {
+  line-height: 1.8;
+}
+
+main#content .content a:not(.hextra-card):not(.hextra-feature-card):not(.ff-btn) {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* Glass Code Blocks (macOS-inspired framing) */
+.hextra-code-block {
+  border-radius: var(--ff-radius-md) !important;
+  overflow: hidden;
+  background: var(--glass-bg-code) !important;
+  border: 1px solid var(--glass-border-outer) !important;
+  box-shadow:
+    0 8px 24px -12px rgba(15, 23, 42, 0.10),
+    var(--glass-highlight-top);
+}
+
+.dark .hextra-code-block {
+  border-color: var(--glass-border) !important;
+  box-shadow:
+    0 12px 30px -12px rgba(0, 0, 0, 0.55),
+    var(--glass-highlight-top);
+}
+
+.hextra-code-block pre {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+.hextra-code-filename {
+  background: var(--glass-bg-code-header) !important;
+  border-bottom: 1px solid var(--glass-border-outer) !important;
+  font-family: var(--ff-font-mono);
+  font-size: 0.78rem !important;
+}
+
+.dark .hextra-code-filename {
+  border-bottom-color: var(--glass-border) !important;
+}
+
+.hextra-code-copy-btn {
+  border-radius: 0.55rem !important;
+  background: var(--glass-bg-pill) !important;
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  border-color: var(--glass-border-outer) !important;
+  transition: transform var(--dur-fast) var(--ease-spring), color var(--dur-fast) ease !important;
+}
+
+.hextra-code-copy-btn:hover {
+  color: var(--ff-accent) !important;
+  transform: scale(1.04);
+}
+
+/* Callouts & Blockquotes */
+.hextra-callout,
+main#content .content blockquote {
+  border-radius: var(--ff-radius-md) !important;
+  background: var(--glass-bg-subtle) !important;
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  border-color: var(--ff-accent-border) !important;
+}
+
+/* Upgrade Hextra Cards & Feature Cards (Projects, Docs Index) to Liquid Glass */
+.hextra-feature-card,
+.hextra-card {
+  --mx: 50%;
+  --my: 0%;
+  position: relative !important;
+  border-radius: var(--ff-radius-lg) !important;
+  background: var(--glass-bg-card) !important;
+  backdrop-filter: var(--glass-blur-md);
+  -webkit-backdrop-filter: var(--glass-blur-md);
+  border: 1px solid var(--glass-border-outer) !important;
+  box-shadow:
+    var(--glass-shadow-card),
+    var(--glass-highlight-top),
+    var(--glass-highlight-inner) !important;
+  transition:
+    transform var(--dur-base) var(--ease-spring),
+    background-color var(--dur-base) ease,
+    box-shadow var(--dur-base) ease,
+    border-color var(--dur-base) ease !important;
+}
+
+.dark .hextra-feature-card,
+.dark .hextra-card {
+  border-color: var(--glass-border) !important;
+}
+
+.hextra-feature-card::before,
+.hextra-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    360px circle at var(--mx) var(--my),
+    var(--glass-sheen-color) 0%,
+    var(--glass-sheen-accent) 36%,
+    transparent 70%
+  ) !important;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-base) ease;
+}
+
+.hextra-feature-card:hover,
+.hextra-card:hover {
+  background: var(--glass-bg-card-hover) !important;
+  border-color: var(--glass-border-hover) !important;
+  box-shadow:
+    var(--glass-shadow-card-hover),
+    var(--glass-highlight-top),
+    var(--glass-highlight-inner) !important;
+}
+
+.hextra-feature-card:hover::before,
+.hextra-card:hover::before {
+  opacity: 1;
+}
+
+/* Blog List Liquid Glass Cards */
+.ff-blog-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+  margin-top: 2rem;
+}
+
+.ff-blog-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.45rem 1.6rem;
+  text-decoration: none;
+}
+
+.ff-blog-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--ff-text-tertiary);
+}
+
+.ff-blog-card-title {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--ff-text-primary);
+  transition: color var(--dur-fast) ease;
+}
+
+.ff-blog-card:hover .ff-blog-card-title {
+  color: var(--ff-accent);
+}
+
+.ff-blog-card-desc {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--ff-text-secondary);
+}
+
+.ff-blog-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ff-accent);
+}
+
+.ff-blog-card-cta svg {
+  transition: transform var(--dur-fast) var(--ease-spring);
+}
+
+.ff-blog-card:hover .ff-blog-card-cta svg {
+  transform: translateX(4px);
+}
+
+/* 404 Liquid Glass Card */
+.ff-error-shell {
+  min-height: calc(100vh - 12rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.25rem 5rem;
+}
+
+.ff-error-card {
+  width: 100%;
+  max-width: 36rem;
+  text-align: center;
+  align-items: center;
+  padding: 3rem 2.25rem;
+}
+
+.ff-error-code {
+  margin: 0;
+  font-size: clamp(4.25rem, 11vw, 6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  background: linear-gradient(135deg, var(--ff-accent) 0%, #f29d52 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ff-error-title {
+  margin: 1.15rem 0 0;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--ff-text-primary);
+}
+
+.ff-error-desc {
+  margin: 0.75rem 0 0;
+  color: var(--ff-text-secondary);
+  line-height: 1.65;
+}
+
+.ff-error-desc-en {
+  margin: 0.35rem 0 0;
+  font-size: 0.875rem;
+  color: var(--ff-text-tertiary);
+}
+
+.ff-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 2rem;
+}
+
+/* Translucent Frosted Footer (avoid backdrop-filter directly on footer so fixed descendants stay viewport-anchored) */
+footer.hextra-footer {
+  position: relative;
+  background: var(--glass-bg-subtle) !important;
+  border-top: 1px solid var(--glass-border-outer);
+}
+
+.dark footer.hextra-footer {
+  border-top-color: var(--glass-border);
+}
+
+footer.hextra-footer .hx\:py-12 {
+  padding-top: 2.25rem !important;
+  padding-bottom: 2.25rem !important;
+}

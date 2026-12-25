@@ -1,0 +1,409 @@
+/* ==========================================================================
+   03. Floating Liquid Glass Capsule Navbar + Fluid Sliding Pill Indicator
+   ========================================================================== */
+
+.ff-nav-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  padding: 0.75rem max(env(safe-area-inset-right), 1rem) 0.5rem max(env(safe-area-inset-left), 1rem);
+  pointer-events: none;
+  view-transition-name: ff-navbar;
+}
+
+.ff-nav-capsule {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  max-width: min(var(--hextra-max-navbar-width, 80rem), 72rem);
+  height: 3.65rem;
+  margin: 0 auto;
+  padding: 0 0.9rem 0 1rem;
+  border-radius: var(--ff-radius-pill);
+  transition:
+    height var(--dur-base) var(--ease-spring),
+    max-width var(--dur-base) var(--ease-spring);
+}
+
+.ff-nav-capsule-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--glass-bg-navbar);
+  backdrop-filter: var(--glass-blur-md);
+  -webkit-backdrop-filter: var(--glass-blur-md);
+  box-shadow:
+    var(--glass-shadow-navbar),
+    var(--glass-highlight-top),
+    var(--glass-highlight-inner);
+  transition:
+    background-color var(--dur-base) var(--ease-smooth),
+    box-shadow var(--dur-base) var(--ease-smooth);
+}
+
+.ff-nav-capsule > :not(.ff-nav-capsule-bg) {
+  position: relative;
+  z-index: 1;
+}
+
+.ff-nav-wrapper[data-scrolled="true"] .ff-nav-capsule {
+  height: 3.3rem;
+  max-width: min(var(--hextra-max-navbar-width, 80rem), 67rem);
+}
+
+.ff-nav-wrapper[data-scrolled="true"] .ff-nav-capsule-bg {
+  background: var(--glass-bg-navbar-scrolled);
+  box-shadow:
+    var(--glass-shadow-navbar-scrolled),
+    var(--glass-highlight-top),
+    var(--glass-highlight-inner);
+}
+
+/* Brand Logo with subtle glass highlight frame */
+.ff-brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--ff-text-primary);
+  flex-shrink: 0;
+  border-radius: var(--ff-radius-pill);
+  padding: 0.25rem 0.5rem 0.25rem 0.2rem;
+  transition: transform var(--dur-fast) var(--ease-spring), opacity var(--dur-fast) ease;
+}
+
+.ff-brand-link:hover {
+  transform: translateY(-0.5px);
+}
+
+.ff-brand-link:active {
+  transform: scale(0.97);
+}
+
+.ff-brand-logo-shell {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.58rem;
+  overflow: hidden;
+  box-shadow:
+    0 4px 12px -2px rgba(198, 87, 13, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 0 0 1px rgba(198, 87, 13, 0.24);
+  transition: box-shadow var(--dur-fast) ease, transform var(--dur-fast) var(--ease-spring);
+}
+
+.ff-brand-logo-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0) 52%);
+  pointer-events: none;
+}
+
+.ff-brand-link:hover .ff-brand-logo-shell {
+  transform: scale(1.04);
+  box-shadow:
+    0 6px 16px -2px rgba(198, 87, 13, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 0 0 1px rgba(198, 87, 13, 0.32);
+}
+
+.ff-brand-logo-shell img {
+  width: 100%;
+  height: 100%;
+  margin: 0 !important;
+  display: block;
+}
+
+.ff-brand-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* Center Navigation Links + Fluid Sliding Glass Indicator */
+.ff-nav-links {
+  position: relative;
+  display: none;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.2rem;
+}
+
+@media (min-width: 768px) {
+  .ff-nav-links {
+    display: inline-flex;
+  }
+}
+
+.ff-nav-indicator {
+  position: absolute;
+  top: 0.2rem;
+  left: 0;
+  height: calc(100% - 0.4rem);
+  border-radius: var(--ff-radius-pill);
+  background: var(--glass-bg-pill);
+  box-shadow:
+    0 2px 10px -2px rgba(15, 23, 42, 0.10),
+    var(--glass-highlight-top),
+    0 0 0 1px rgba(15, 23, 42, 0.06);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--dur-base) var(--ease-spring),
+    width var(--dur-base) var(--ease-spring),
+    opacity var(--dur-fast) ease;
+  z-index: 0;
+}
+
+.dark .ff-nav-indicator {
+  box-shadow:
+    0 4px 14px -2px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0 0 1px rgba(255, 255, 255, 0.10);
+}
+
+.ff-nav-link {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: var(--ff-radius-pill);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ff-text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--dur-fast) ease;
+}
+
+.ff-nav-link:hover,
+.ff-nav-link[data-active="true"] {
+  color: var(--ff-text-primary);
+}
+
+.ff-nav-link[data-active="true"] {
+  font-weight: 600;
+}
+
+/* Right Action Cluster */
+.ff-nav-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+/* Compact Spotlight Trigger Pill */
+.ff-spotlight-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 2.15rem;
+  padding: 0 0.65rem 0 0.72rem;
+  border: 0;
+  border-radius: var(--ff-radius-pill);
+  background: var(--glass-bg-subtle);
+  color: var(--ff-text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 0 0 1px var(--glass-border-outer);
+  transition:
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-spring);
+}
+
+.dark .ff-spotlight-trigger {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 0 0 1px rgba(255, 255, 255, 0.09);
+}
+
+.ff-spotlight-trigger:hover {
+  background: var(--glass-bg-pill);
+  color: var(--ff-text-primary);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 0 0 1px var(--glass-border-hover);
+  transform: translateY(-0.5px);
+}
+
+.ff-spotlight-trigger:active {
+  transform: scale(0.96);
+}
+
+.ff-spotlight-trigger kbd {
+  display: none;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.12rem 0.38rem;
+  border-radius: 0.4rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ff-text-tertiary);
+  background: rgba(15, 23, 42, 0.05);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.dark .ff-spotlight-trigger kbd {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+@media (min-width: 640px) {
+  .ff-spotlight-trigger kbd {
+    display: inline-flex;
+  }
+}
+
+/* Circular Glass Icon Buttons inside Navbar */
+.ff-nav-icon-btn,
+.ff-nav-actions .hextra-theme-toggle,
+.ff-nav-actions .hextra-language-switcher,
+.ff-nav-actions .hextra-hamburger-menu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: var(--ff-radius-pill) !important;
+  color: var(--ff-text-secondary);
+  background: transparent;
+  transition:
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-spring);
+}
+
+@media (min-width: 768px) {
+  .ff-nav-actions .hextra-hamburger-menu {
+    display: none !important;
+  }
+}
+
+.ff-nav-icon-btn:hover,
+.ff-nav-actions .hextra-theme-toggle:hover,
+.ff-nav-actions .hextra-language-switcher:hover,
+.ff-nav-actions .hextra-hamburger-menu:hover {
+  background: var(--glass-bg-pill) !important;
+  color: var(--ff-text-primary) !important;
+  transform: translateY(-0.5px);
+}
+
+.ff-nav-icon-btn svg,
+.ff-nav-actions .hextra-theme-toggle svg,
+.ff-nav-actions .hextra-language-switcher svg,
+.ff-nav-actions .hextra-hamburger-menu svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+/* Frosted Glass Popover Menus (Theme & Language Dropdowns) */
+.hextra-theme-toggle-options,
+.hextra-language-options,
+.hextra-nav-menu-items {
+  background: var(--glass-bg-elevated) !important;
+  backdrop-filter: var(--glass-blur-md) !important;
+  -webkit-backdrop-filter: var(--glass-blur-md) !important;
+  border: 1px solid var(--glass-border-outer) !important;
+  border-radius: var(--ff-radius-md) !important;
+  padding: 0.35rem !important;
+  box-shadow:
+    var(--glass-shadow-float),
+    var(--glass-highlight-top) !important;
+}
+
+.dark .hextra-theme-toggle-options,
+.dark .hextra-language-options,
+.dark .hextra-nav-menu-items {
+  border-color: var(--glass-border) !important;
+}
+
+.hextra-theme-toggle-options button,
+.hextra-language-options a {
+  border-radius: 0.6rem !important;
+  font-size: 0.84rem !important;
+}
+
+.hextra-theme-toggle-options button:hover,
+.hextra-language-options a:hover {
+  background: var(--ff-accent-soft) !important;
+  color: var(--ff-accent) !important;
+}
+
+/* Mobile Responsive Tweaks */
+@media (max-width: 767px) {
+  .ff-nav-wrapper {
+    padding: 0.5rem 0.65rem 0.35rem;
+  }
+
+  .ff-nav-capsule {
+    height: 3.15rem;
+    gap: 0.35rem;
+    padding: 0 0.45rem 0 0.6rem;
+  }
+
+  .ff-brand-link {
+    gap: 0.45rem;
+    padding: 0.15rem 0.25rem 0.15rem 0.1rem;
+  }
+
+  .ff-brand-logo-shell {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 0.5rem;
+  }
+
+  .ff-brand-title {
+    font-size: 0.875rem;
+  }
+
+  .ff-nav-actions {
+    gap: 0.12rem;
+  }
+
+  .ff-spotlight-trigger .ff-spotlight-trigger-label {
+    display: none;
+  }
+
+  .ff-spotlight-trigger,
+  .ff-nav-icon-btn,
+  .ff-nav-actions .hextra-theme-toggle,
+  .ff-nav-actions .hextra-language-switcher,
+  .ff-nav-actions .hextra-hamburger-menu {
+    width: 1.9rem;
+    height: 1.9rem;
+    padding: 0 !important;
+    justify-content: center;
+  }
+
+  .ff-nav-icon-btn svg,
+  .ff-nav-actions .hextra-theme-toggle svg,
+  .ff-nav-actions .hextra-language-switcher svg,
+  .ff-nav-actions .hextra-hamburger-menu svg {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+}

@@ -1,0 +1,77 @@
+{{- $currentPage := .currentPage -}}
+{{- $link := .link -}}
+{{- $item := .item -}}
+{{- $icon := .icon -}}
+{{- $external := .external -}}
+
+{{- $active := or ($currentPage.HasMenuCurrent "main" $item) ($currentPage.IsMenuCurrent "main" $item) -}}
+{{- if and (not $active) $link -}}
+  {{- $currentPath := strings.TrimSuffix "/" $currentPage.RelPermalink -}}
+  {{- $linkPath := strings.TrimSuffix "/" $link -}}
+  {{- if eq $currentPath $linkPath -}}
+    {{- $active = true -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if $item.HasChildren -}}
+<div class="hx:relative hx:inline-block">
+  <button
+    title="{{ or (T $item.Identifier) $item.Name | safeHTML }}"
+    data-state="closed"
+    data-active="{{ if $active }}true{{ else }}false{{ end }}"
+    class="hextra-nav-menu-toggle ff-nav-link hx:cursor-pointer"
+    type="button"
+    aria-label="{{ or (T $item.Identifier) $item.Name | safeHTML }}"
+    aria-expanded="false"
+    aria-haspopup="menu"
+  >
+    {{- if $icon -}}
+      <span class="hx:inline-flex hx:items-center">
+        {{- partial "utils/icon" (dict "name" $icon "attributes" `height="1em" class="hx:inline-block"`) -}}
+      </span>
+    {{- end -}}
+    <span>{{- or (T $item.Identifier) $item.Name | safeHTML -}}</span>
+    {{- partial "utils/icon.html" (dict "name" "chevron-down" "attributes" "height=12 class=\"hx:transition-transform hx:duration-200 hx:ease-in-out\"") -}}
+  </button>
+  <ul
+    class="hextra-nav-menu-items hx:hidden hx:z-20 hx:max-h-64 hx:overflow-auto hx:p-1 hx:text-sm"
+    style="min-width: 120px;"
+    role="menu"
+  >
+    {{ range $item.Children }}
+      {{- $childLink := .URL -}}
+      {{- $childExternal := strings.HasPrefix $childLink "http" -}}
+      {{- with .PageRef -}}
+        {{- if hasPrefix . "/" -}}
+          {{- $childLink = relLangURL (strings.TrimPrefix "/" .) -}}
+        {{- end -}}
+      {{- end -}}
+      <li role="none" class="hextra-nav-menu-item hx:flex hx:flex-col">
+        <a
+          href="{{ $childLink }}"
+          {{ if $childExternal }}target="_blank" rel="noreferrer"{{ end }}
+          role="menuitem"
+          class="hx:relative hx:cursor-pointer hx:whitespace-nowrap hx:rounded-sm hx:py-1.5 hx:px-3 hx:flex hx:items-center hx:gap-1"
+        >
+          {{- or (T .Identifier) .Name | safeHTML -}}
+        </a>
+      </li>
+    {{- end }}
+  </ul>
+</div>
+{{- else -}}
+<a
+  title="{{ or (T .Identifier) .Name | safeHTML }}"
+  href="{{ $link }}"
+  data-active="{{ if $active }}true{{ else }}false{{ end }}"
+  {{ if $external }}target="_blank" rel="noreferrer"{{ end }}
+  class="ff-nav-link"
+>
+  {{- if $icon -}}
+    <span class="hx:inline-flex hx:items-center">
+      {{- partial "utils/icon" (dict "name" $icon "attributes" `height="1em" class="hx:inline-block"`) -}}
+    </span>
+  {{- end -}}
+  <span>{{- or (T $item.Identifier) $item.Name | safeHTML -}}</span>
+</a>
+{{- end -}}

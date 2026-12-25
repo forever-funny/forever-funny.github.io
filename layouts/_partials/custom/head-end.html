@@ -1,0 +1,71 @@
+<meta name="view-transition" content="same-origin" />
+
+{{- $glassFiles := resources.Match "css/glass/*.css" -}}
+{{- if gt (len $glassFiles) 0 -}}
+  {{- $glassBundle := $glassFiles | resources.Concat "css/ff-glass.css" -}}
+  {{- if hugo.IsProduction -}}
+    {{- $glassBundle = $glassBundle | minify | fingerprint -}}
+    <link rel="preload" href="{{ $glassBundle.RelPermalink }}" as="style" integrity="{{ $glassBundle.Data.Integrity }}" />
+    <link href="{{ $glassBundle.RelPermalink }}" rel="stylesheet" integrity="{{ $glassBundle.Data.Integrity }}" />
+  {{- else -}}
+    <link href="{{ $glassBundle.RelPermalink }}" rel="stylesheet" />
+  {{- end -}}
+{{- end -}}
+
+{{- $searchDataFile := printf "%s.search-data.json" .Language.Lang -}}
+{{- $searchData := resources.Get "json/search-data.json" | resources.ExecuteAsTemplate $searchDataFile . -}}
+{{- if hugo.IsProduction -}}
+  {{- $searchData = $searchData | minify | fingerprint -}}
+{{- end -}}
+
+{{- $isReading := or (eq .Section "docs") (and (eq .Section "blog") .IsPage) -}}
+
+{{- $navItems := slice -}}
+{{- range .Site.Menus.main -}}
+  {{- $menuType := .Params.type | default "" -}}
+  {{- $isIconOnly := and .Params.icon (ne $menuType "link") -}}
+  {{- if or (eq $menuType "search") (eq $menuType "theme-toggle") (eq $menuType "language-switch") $isIconOnly -}}
+    {{- continue -}}
+  {{- end -}}
+  {{- $link := .URL -}}
+  {{- with .PageRef -}}
+    {{- if hasPrefix . "/" -}}
+      {{- $link = relLangURL (strings.TrimPrefix "/" .) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $link -}}
+    {{- $navItems = $navItems | append (dict "title" (or (T .Identifier) .Name) "url" $link) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $langLinks := slice -}}
+{{- $currentLang := site.Language.Lang -}}
+{{- $page := . -}}
+{{- range partial "utils/hugo-compat/sites.html" . -}}
+  {{- $lang := .Language -}}
+  {{- if ne $lang.Lang $currentLang -}}
+    {{- $langUrl := partial "utils/lang-link" (dict "lang" $lang.Lang "context" $page) -}}
+    {{- $langLabel := partial "utils/hugo-compat/language-label.html" $lang -}}
+    {{- $langLinks = $langLinks | append (dict "lang" $lang.Lang "label" $langLabel "url" $langUrl) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $config := dict
+  "searchDataUrl" $searchData.RelPermalink
+  "lang" .Language.Lang
+  "isReading" $isReading
+  "navItems" $navItems
+  "langLinks" $langLinks
+  "i18n" (dict
+    "placeholder" (T "ffSpotlightPlaceholder" | default "Search notes, projects, essays, or commands...")
+    "groupResults" (T "ffSpotlightGroupResults" | default "Search Results")
+    "groupNav" (T "ffSpotlightGroupNav" | default "Quick Navigation")
+    "groupActions" (T "ffSpotlightGroupActions" | default "Quick Actions")
+    "empty" (T "ffSpotlightEmpty" | default "No matching results found.")
+    "themeLight" (T "ffActionThemeLight" | default "Switch to Light Mode")
+    "themeDark" (T "ffActionThemeDark" | default "Switch to Dark Mode")
+    "themeSystem" (T "ffActionThemeSystem" | default "Follow System Theme")
+    "switchLang" (T "ffActionSwitchLang" | default "Switch language")
+  )
+-}}
+<script id="ff-site-config" type="application/json">{{ $config | jsonify | safeJS }}</script>

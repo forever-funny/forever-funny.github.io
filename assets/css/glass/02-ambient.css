@@ -1,0 +1,90 @@
+/* ==========================================================================
+   02. Atmospheric Ambient Backdrop (Refracts softly behind frosted glass)
+   ========================================================================== */
+
+.ff-ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(1200px 680px at 14% -8%, rgba(255, 198, 150, 0.26), transparent 62%),
+    radial-gradient(960px 620px at 88% 8%, rgba(186, 214, 255, 0.28), transparent 60%),
+    radial-gradient(880px 580px at 66% 92%, rgba(255, 212, 176, 0.18), transparent 62%),
+    var(--ff-canvas);
+  transition: opacity var(--dur-slow) var(--ease-smooth);
+}
+
+.dark .ff-ambient-backdrop {
+  background:
+    radial-gradient(1100px 640px at 16% -6%, rgba(214, 106, 44, 0.14), transparent 60%),
+    radial-gradient(980px 620px at 86% 12%, rgba(78, 108, 198, 0.15), transparent 62%),
+    radial-gradient(820px 540px at 54% 96%, rgba(168, 92, 48, 0.09), transparent 62%),
+    var(--ff-canvas);
+}
+
+/* Soft slow-breathing orbs for subtle depth behind Liquid Glass cards */
+.ff-ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(88px);
+  will-change: transform;
+  opacity: 0.55;
+}
+
+.ff-ambient-orb--warm {
+  width: 34rem;
+  height: 34rem;
+  top: 6%;
+  right: 12%;
+  background: radial-gradient(circle, rgba(242, 159, 98, 0.34), transparent 70%);
+  animation: ff-orb-drift-a 24s ease-in-out infinite alternate;
+}
+
+.ff-ambient-orb--cool {
+  width: 38rem;
+  height: 38rem;
+  bottom: 4%;
+  left: -6%;
+  background: radial-gradient(circle, rgba(160, 198, 252, 0.30), transparent 72%);
+  animation: ff-orb-drift-b 28s ease-in-out infinite alternate;
+}
+
+.dark .ff-ambient-orb--warm {
+  opacity: 0.42;
+  background: radial-gradient(circle, rgba(224, 114, 48, 0.22), transparent 70%);
+}
+
+.dark .ff-ambient-orb--cool {
+  opacity: 0.44;
+  background: radial-gradient(circle, rgba(76, 114, 214, 0.22), transparent 72%);
+}
+
+/* On long-form reading pages (docs/blog single), keep ambient backdrop whisper-soft */
+body[data-ff-reading="true"] .ff-ambient-orb {
+  opacity: 0.24;
+}
+
+.dark body[data-ff-reading="true"] .ff-ambient-orb,
+html.dark body[data-ff-reading="true"] .ff-ambient-orb {
+  opacity: 0.20;
+}
+
+@keyframes ff-orb-drift-a {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-2.5rem, 2rem, 0) scale(1.06);
+  }
+}
+
+@keyframes ff-orb-drift-b {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(2.5rem, -1.75rem, 0) scale(1.05);
+  }
+}

@@ -1,0 +1,17 @@
+{{- /* Mobile sidebar search trigger unified with Spotlight Command Palette */ -}}
+<button
+  type="button"
+  class="ff-bento-command-bar"
+  style="margin-top: 0;"
+  data-ff-open-spotlight
+  aria-label="{{ T "ffSearchTrigger" | default "Search" }}"
+>
+  <span class="ff-bento-command-left">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="8" />
+      <path d="m21 21-4.3-4.3" />
+    </svg>
+    <span>{{ T "ffSearchSite" | default "站内搜索" }}</span>
+  </span>
+  <kbd data-ff-kbd>Ctrl K</kbd>
+</button>

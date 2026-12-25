@@ -1,0 +1,221 @@
+{{ define "main" }}
+  {{- $isZh := eq .Site.Language.Lang "zh-cn" -}}
+  {{- $docsSection := site.GetPage "/docs" -}}
+  {{- $blogSection := site.GetPage "/blog" -}}
+  {{- $projectsPage := site.GetPage "/projects" -}}
+  {{- $aboutPage := site.GetPage "/about" -}}
+
+  {{- $docPages := slice -}}
+  {{- with $docsSection -}}
+    {{- $docPages = .RegularPagesRecursive.ByWeight -}}
+  {{- end -}}
+
+  {{- $blogTopics := slice -}}
+  {{- with $blogSection -}}
+    {{- $blogTopics = .Sections.ByWeight -}}
+    {{- if eq (len $blogTopics) 0 -}}
+      {{- $blogTopics = .RegularPages.ByWeight -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{/* Keep mobile sidebar drawer wired for Hextra's hamburger menu */}}
+  {{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
+
+  <main id="content" class="ff-home-shell">
+    {{/* Hero Section: Preserves exact bilingual copy */}}
+    <section class="ff-hero">
+      <div class="ff-hero-badge ff-reveal" style="--ff-delay: 0ms;">
+        <span class="ff-hero-badge-dot" aria-hidden="true"></span>
+        <span>{{ if $isZh }}个人站点 · 笔记与项目{{ else }}Personal site · notes and projects{{ end }}</span>
+      </div>
+
+      <h1 class="ff-hero-title ff-reveal" style="--ff-delay: 40ms;">
+        {{ if $isZh }}你好，这里是 Forever Funny{{ else }}Hello, this is Forever Funny{{ end }}
+      </h1>
+
+      <p class="ff-hero-subtitle ff-reveal" style="--ff-delay: 80ms;">
+        {{ if $isZh }}把工作里的技术判断整理成笔记，也放上正在做的东西和随手记下的书、站点。{{ else }}A place for technical notes from work, things in progress, and the books and sites worth keeping.{{ end }}
+      </p>
+
+      <div class="ff-hero-actions ff-reveal" style="--ff-delay: 120ms;">
+        <a href="{{ "docs/" | relLangURL }}" class="ff-btn ff-btn--primary">
+          <span>{{ if $isZh }}看笔记{{ else }}Browse notes{{ end }}</span>
+          <svg class="ff-btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+        <a href="{{ "projects/" | relLangURL }}" class="ff-btn ff-btn--glass">
+          <span>{{ if $isZh }}看项目{{ else }}See projects{{ end }}</span>
+        </a>
+      </div>
+    </section>
+
+    {{/* Asymmetric 12-Column Apple Bento Grid */}}
+    <section class="ff-bento-grid" aria-label="{{ if $isZh }}站点内容导航{{ else }}Site overview{{ end }}">
+      {{/* Card 1 (7-col): Tech Notes with dynamic Hugo docs list & count */}}
+      <div class="ff-glass-card ff-bento-card ff-bento-span-7 ff-reveal" style="--ff-delay: 150ms;">
+        <div class="ff-bento-head">
+          <div>
+            <div class="ff-bento-title-row">
+              <h2 class="ff-bento-title">
+                <a href="{{ "docs/" | relLangURL }}">{{ if $isZh }}笔记{{ else }}Tech notes{{ end }}</a>
+              </h2>
+              <span class="ff-bento-badge">
+                {{ printf (T "ffBentoNotesCount" | default "%d notes") (len $docPages) }}
+              </span>
+            </div>
+            <p class="ff-bento-subtitle">
+              {{ if $isZh }}按主题整理的笔记{{ else }}Notes organized by topic{{ end }}
+            </p>
+          </div>
+          <a
+            href="{{ "docs/" | relLangURL }}"
+            class="ff-bento-corner-link"
+            aria-label="{{ T "ffBentoViewAll" | default "View all" }}"
+            title="{{ T "ffBentoViewAll" | default "View all" }}"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="ff-bento-list">
+          {{- range first 3 $docPages -}}
+            <a href="{{ .RelPermalink }}" class="ff-bento-row">
+              <div class="ff-bento-row-main">
+                <div class="ff-bento-row-title">{{ .Title }}</div>
+                {{- with .Description -}}
+                  <div class="ff-bento-row-desc">{{ . }}</div>
+                {{- end -}}
+              </div>
+              <svg class="ff-bento-row-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </a>
+          {{- end -}}
+        </div>
+      </div>
+
+      {{/* Card 2 (5-col): Projects Showcase */}}
+      <div class="ff-glass-card ff-bento-card ff-bento-span-5 ff-reveal" style="--ff-delay: 190ms;">
+        <div class="ff-bento-head">
+          <div>
+            <h2 class="ff-bento-title">
+              <a href="{{ "projects/" | relLangURL }}">{{ if $isZh }}项目{{ else }}Projects{{ end }}</a>
+            </h2>
+            <p class="ff-bento-subtitle">
+              {{ if $isZh }}做过和正在做的事{{ else }}Things built and in progress{{ end }}
+            </p>
+          </div>
+          <a
+            href="{{ "projects/" | relLangURL }}"
+            class="ff-bento-corner-link"
+            aria-label="{{ with $projectsPage }}{{ .Title }}{{ else }}Projects{{ end }}"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="ff-bento-mini-grid">
+          <a href="https://github.com/forever-funny/forever-funny.github.io" target="_blank" rel="noreferrer" class="ff-bento-mini-card">
+            <span class="ff-bento-mini-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            </span>
+            <span class="ff-bento-mini-title">Forever Funny</span>
+            <span class="ff-bento-mini-desc">
+              {{ if $isZh }}Hugo + Hextra 个人站点，发布在 GitHub Pages。{{ else }}Personal site built with Hugo & Hextra on GitHub Pages.{{ end }}
+            </span>
+          </a>
+
+          <a href="{{ "docs/" | relLangURL }}" class="ff-bento-mini-card">
+            <span class="ff-bento-mini-icon" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+              </svg>
+            </span>
+            <span class="ff-bento-mini-title">{{ if $isZh }}笔记{{ else }}Tech notes{{ end }}</span>
+            <span class="ff-bento-mini-desc">
+              {{ if $isZh }}从职业里的技术判断开始整理的公开笔记。{{ else }}Topic-based notes starting from technical judgment at work.{{ end }}
+            </span>
+          </a>
+        </div>
+      </div>
+
+      {{/* Card 3 (5-col): Blog / Essays Dynamic Topic Pills */}}
+      <div class="ff-glass-card ff-bento-card ff-bento-span-5 ff-reveal" style="--ff-delay: 230ms;">
+        <div class="ff-bento-head">
+          <div>
+            <h2 class="ff-bento-title">
+              <a href="{{ "blog/" | relLangURL }}">{{ if $isZh }}随笔{{ else }}Notes{{ end }}</a>
+            </h2>
+            <p class="ff-bento-subtitle">
+              {{ if $isZh }}书单、站点和其它记录{{ else }}Books, sites, and other records{{ end }}
+            </p>
+          </div>
+          <a
+            href="{{ "blog/" | relLangURL }}"
+            class="ff-bento-corner-link"
+            aria-label="{{ if $isZh }}随笔{{ else }}Notes{{ end }}"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="ff-bento-pills">
+          {{- range $blogTopics -}}
+            <a href="{{ .RelPermalink }}" class="ff-topic-pill">
+              <span>{{ .Title }}</span>
+            </a>
+          {{- end -}}
+        </div>
+      </div>
+
+      {{/* Card 4 (7-col): About & Interactive Spotlight Prompt */}}
+      <div class="ff-glass-card ff-bento-card ff-bento-span-7 ff-reveal" style="--ff-delay: 270ms;">
+        <div class="ff-bento-head">
+          <div>
+            <h2 class="ff-bento-title">
+              <a href="{{ "about/" | relLangURL }}">{{ T "ffBentoAboutExploreTitle" | default "About & Quick Explore" }}</a>
+            </h2>
+            <p class="ff-bento-subtitle">
+              {{ with $aboutPage }}{{ .Description }}{{ else }}{{ if $isZh }}这个站点在记什么{{ else }}What this site is for{{ end }}{{ end }}
+            </p>
+          </div>
+          <a
+            href="{{ "about/" | relLangURL }}"
+            class="ff-bento-corner-link"
+            aria-label="{{ if $isZh }}关于{{ else }}About{{ end }}"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
+          </a>
+        </div>
+
+        <button type="button" class="ff-bento-command-bar" data-ff-open-spotlight>
+          <span class="ff-bento-command-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <span>{{ printf (T "ffBentoExplorePrompt" | default "Press %s to search notes, projects, or switch theme") "⌘K / Ctrl+K" }}</span>
+          </span>
+          <kbd data-ff-kbd>Ctrl K</kbd>
+        </button>
+      </div>
+    </section>
+  </main>
+{{ end }}

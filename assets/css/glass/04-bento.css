@@ -1,0 +1,593 @@
+/* ==========================================================================
+   04. Homepage Hero & Apple-Style Asymmetric Bento Grid
+   ========================================================================== */
+
+.ff-home-shell {
+  max-width: min(var(--hextra-max-page-width, 80rem), 72rem);
+  margin: 0 auto;
+  padding: 2.5rem max(env(safe-area-inset-right), 1.5rem) 5.5rem max(env(safe-area-inset-left), 1.5rem);
+}
+
+@media (min-width: 768px) {
+  .ff-home-shell {
+    padding-top: 3.75rem;
+  }
+}
+
+/* Hero Section */
+.ff-hero {
+  position: relative;
+  max-width: 48rem;
+  margin-bottom: 3rem;
+}
+
+.ff-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.38rem 0.9rem;
+  border-radius: var(--ff-radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ff-text-secondary);
+  background: var(--glass-bg-card);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  box-shadow:
+    0 4px 16px -6px rgba(15, 23, 42, 0.08),
+    var(--glass-highlight-top),
+    0 0 0 1px var(--glass-border-outer);
+}
+
+.dark .ff-hero-badge {
+  box-shadow:
+    0 6px 18px -6px rgba(0, 0, 0, 0.42),
+    var(--glass-highlight-top),
+    0 0 0 1px var(--glass-border);
+}
+
+.ff-hero-badge-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 9999px;
+  background: var(--ff-accent);
+  box-shadow: 0 0 0 3px var(--ff-accent-soft);
+}
+
+.ff-hero-title {
+  margin: 1.35rem 0 0;
+  font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: var(--ff-text-primary);
+  background: linear-gradient(135deg, var(--ff-text-primary) 0%, var(--ff-text-primary) 64%, var(--ff-accent) 135%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.dark .ff-hero-title {
+  background: linear-gradient(135deg, #ffffff 0%, #f1f1f4 62%, #f4a472 135%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ff-hero-subtitle {
+  margin: 1.1rem 0 0;
+  font-size: clamp(1rem, 1.5vw, 1.175rem);
+  line-height: 1.72;
+  color: var(--ff-text-secondary);
+  max-width: 40rem;
+}
+
+.ff-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 2rem;
+}
+
+/* Liquid Glass Pill Buttons */
+.ff-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.72rem 1.45rem;
+  border-radius: var(--ff-radius-pill);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+  overflow: hidden;
+  transition:
+    transform var(--dur-fast) var(--ease-spring),
+    box-shadow var(--dur-base) var(--ease-smooth),
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease;
+}
+
+.ff-btn:active {
+  transform: scale(0.97);
+}
+
+.ff-btn--primary {
+  color: #ffffff;
+  background: linear-gradient(180deg, #d86518 0%, #c1520a 100%);
+  box-shadow:
+    0 10px 24px -8px rgba(198, 87, 13, 0.56),
+    0 2px 6px -1px rgba(198, 87, 13, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+.ff-btn--primary:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, #df6c1e 0%, #c8570d 100%);
+  box-shadow:
+    0 14px 30px -8px rgba(198, 87, 13, 0.64),
+    0 4px 10px -2px rgba(198, 87, 13, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.44);
+}
+
+.dark .ff-btn--primary {
+  background: linear-gradient(180deg, #dd6c22 0%, #b84f0c 100%);
+  box-shadow:
+    0 12px 28px -8px rgba(240, 138, 75, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.30);
+}
+
+.ff-btn--glass {
+  color: var(--ff-text-primary);
+  background: var(--glass-bg-card);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  box-shadow:
+    var(--glass-shadow-card),
+    var(--glass-highlight-top);
+}
+
+.ff-btn--glass:hover {
+  transform: translateY(-2px);
+  background: var(--glass-bg-card-hover);
+  box-shadow:
+    var(--glass-shadow-card-hover),
+    var(--glass-highlight-top);
+}
+
+.ff-btn-arrow {
+  transition: transform var(--dur-fast) var(--ease-spring);
+}
+
+.ff-btn:hover .ff-btn-arrow {
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   12-Column Asymmetric Bento Grid
+   ========================================================================== */
+
+.ff-bento-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .ff-bento-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+
+  .ff-bento-span-7 {
+    grid-column: span 7 / span 7;
+  }
+
+  .ff-bento-span-5 {
+    grid-column: span 5 / span 5;
+  }
+}
+
+/* Liquid Glass Card Surface + Pointer Specular Reflection */
+.ff-glass-card {
+  --mx: 50%;
+  --my: 0%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.6rem 1.65rem;
+  border-radius: var(--ff-radius-lg);
+  background: var(--glass-bg-card);
+  backdrop-filter: var(--glass-blur-md);
+  -webkit-backdrop-filter: var(--glass-blur-md);
+  box-shadow:
+    var(--glass-shadow-card),
+    var(--glass-highlight-top),
+    var(--glass-highlight-inner);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition:
+    transform var(--dur-base) var(--ease-spring),
+    background-color var(--dur-base) var(--ease-smooth),
+    box-shadow var(--dur-base) var(--ease-smooth);
+}
+
+/* Specular pointer reflection sheen */
+.ff-glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    var(--glass-sheen-color) 0%,
+    var(--glass-sheen-accent) 34%,
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-base) ease;
+  z-index: 0;
+}
+
+/* Subtle specular refractive top rim */
+.ff-glass-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    280px circle at var(--mx) var(--my),
+    var(--ff-accent-border),
+    transparent 65%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-base) ease;
+  z-index: 1;
+}
+
+.ff-glass-card:hover {
+  background: var(--glass-bg-card-hover);
+  box-shadow:
+    var(--glass-shadow-card-hover),
+    var(--glass-highlight-top),
+    var(--glass-highlight-inner);
+}
+
+.ff-glass-card:hover::before,
+.ff-glass-card:hover::after {
+  opacity: 1;
+}
+
+.ff-glass-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Bento Card Header */
+.ff-bento-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.ff-bento-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.ff-bento-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--ff-text-primary);
+}
+
+.ff-bento-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ff-bento-title a:hover {
+  color: var(--ff-accent);
+}
+
+.ff-bento-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.58rem;
+  border-radius: var(--ff-radius-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ff-accent);
+  background: var(--ff-accent-soft);
+  border: 1px solid var(--ff-accent-border);
+}
+
+.ff-bento-subtitle {
+  margin: 0.35rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ff-text-secondary);
+}
+
+.ff-bento-corner-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--ff-radius-pill);
+  color: var(--ff-text-tertiary);
+  background: var(--glass-bg-subtle);
+  box-shadow: 0 0 0 1px var(--glass-border-outer);
+  flex-shrink: 0;
+  transition:
+    color var(--dur-fast) ease,
+    background-color var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-spring);
+}
+
+.dark .ff-bento-corner-link {
+  box-shadow: 0 0 0 1px var(--glass-border);
+}
+
+.ff-bento-corner-link:hover {
+  color: var(--ff-accent);
+  background: var(--ff-accent-soft);
+  transform: translate(1px, -1px);
+}
+
+/* Inner Note Rows inside Docs Bento Card */
+.ff-bento-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.ff-bento-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--ff-radius-md);
+  text-decoration: none;
+  background: var(--glass-bg-subtle);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 0 0 1px var(--glass-border-outer);
+  transition:
+    background-color var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-spring),
+    box-shadow var(--dur-fast) ease;
+}
+
+.dark .ff-bento-row {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+
+.ff-bento-row:hover {
+  background: var(--glass-bg-pill);
+  transform: translateX(3px);
+  box-shadow:
+    0 6px 18px -8px rgba(15, 23, 42, 0.12),
+    0 0 0 1px var(--glass-border-hover);
+}
+
+.ff-bento-row-main {
+  min-width: 0;
+}
+
+.ff-bento-row-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ff-text-primary);
+  line-height: 1.4;
+}
+
+.ff-bento-row-desc {
+  margin-top: 0.18rem;
+  font-size: 0.8125rem;
+  color: var(--ff-text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ff-bento-row-chevron {
+  flex-shrink: 0;
+  color: var(--ff-text-tertiary);
+  transition: transform var(--dur-fast) var(--ease-spring), color var(--dur-fast) ease;
+}
+
+.ff-bento-row:hover .ff-bento-row-chevron {
+  color: var(--ff-accent);
+  transform: translateX(3px);
+}
+
+/* Mini Project Cards inside Projects Bento Card */
+.ff-bento-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+@media (max-width: 480px) {
+  .ff-bento-mini-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ff-bento-mini-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.95rem;
+  border-radius: var(--ff-radius-md);
+  text-decoration: none;
+  background: var(--glass-bg-subtle);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 0 0 1px var(--glass-border-outer);
+  transition:
+    transform var(--dur-fast) var(--ease-spring),
+    background-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease;
+}
+
+.dark .ff-bento-mini-card {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+
+.ff-bento-mini-card:hover {
+  transform: translateY(-2px);
+  background: var(--glass-bg-pill);
+  box-shadow:
+    0 10px 22px -10px rgba(15, 23, 42, 0.14),
+    0 0 0 1px var(--glass-border-hover);
+}
+
+.ff-bento-mini-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.65rem;
+  color: var(--ff-accent);
+  background: var(--ff-accent-soft);
+}
+
+.ff-bento-mini-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ff-text-primary);
+}
+
+.ff-bento-mini-desc {
+  font-size: 0.79rem;
+  line-height: 1.5;
+  color: var(--ff-text-tertiary);
+}
+
+/* Topic Pills inside Blog Bento Card */
+.ff-bento-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: auto;
+}
+
+.ff-topic-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.52rem 0.95rem;
+  border-radius: var(--ff-radius-pill);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ff-text-primary);
+  text-decoration: none;
+  background: var(--glass-bg-subtle);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 0 0 1px var(--glass-border-outer);
+  transition:
+    transform var(--dur-fast) var(--ease-spring),
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease;
+}
+
+.dark .ff-topic-pill {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.ff-topic-pill:hover {
+  transform: translateY(-2px);
+  background: var(--ff-accent-soft);
+  color: var(--ff-accent);
+  box-shadow: 0 0 0 1px var(--ff-accent-border);
+}
+
+/* Interactive Spotlight Prompt Bar inside About & Quick Explore Card */
+.ff-bento-command-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.82rem 1.05rem;
+  border: 0;
+  border-radius: var(--ff-radius-md);
+  background: var(--glass-bg-subtle);
+  color: var(--ff-text-secondary);
+  font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 0 0 1px var(--glass-border-outer);
+  transition:
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-spring);
+}
+
+.dark .ff-bento-command-bar {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 0 0 1px rgba(255, 255, 255, 0.09);
+}
+
+.ff-bento-command-bar:hover {
+  background: var(--glass-bg-pill);
+  color: var(--ff-text-primary);
+  box-shadow:
+    0 8px 20px -10px rgba(15, 23, 42, 0.14),
+    0 0 0 1px var(--glass-border-hover);
+  transform: translateY(-1px);
+}
+
+.ff-bento-command-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.ff-bento-command-bar kbd {
+  flex-shrink: 0;
+  padding: 0.18rem 0.5rem;
+  border-radius: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ff-accent);
+  background: var(--ff-accent-soft);
+  border: 1px solid var(--ff-accent-border);
+}

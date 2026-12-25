@@ -1,0 +1,159 @@
+/* ==========================================================================
+   07. Motion, Native View Transitions, Reading Progress & Reduced Motion
+   ========================================================================== */
+
+/* Cross-Document Native View Transitions (Progressive Enhancement) */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 280ms;
+  animation-timing-function: var(--ease-smooth);
+}
+
+/* Keep floating navbar rock-steady during page navigation */
+::view-transition-old(ff-navbar),
+::view-transition-new(ff-navbar) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Radial Ripple Theme Switch Transition (triggered via document.startViewTransition) */
+html.ff-theme-transitioning::view-transition-old(root),
+html.ff-theme-transitioning::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.ff-theme-transitioning::view-transition-old(root) {
+  z-index: 1;
+}
+
+html.ff-theme-transitioning::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Ultra-Thin Top Reading Progress Glass Hairline */
+.ff-reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-base) ease;
+}
+
+.ff-reading-progress[data-visible="true"] {
+  opacity: 1;
+}
+
+.ff-reading-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 0 9999px 9999px 0;
+  background: linear-gradient(90deg, var(--ff-accent) 0%, #f2a15e 100%);
+  box-shadow: 0 0 12px var(--ff-accent-glow);
+  transition: width 70ms linear;
+}
+
+/* Floating Scroll-To-Top Glass Micro-Capsule */
+.ff-fab-top {
+  position: fixed;
+  right: max(env(safe-area-inset-right), 1.35rem);
+  bottom: max(env(safe-area-inset-bottom), 1.5rem);
+  z-index: 35;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.95rem;
+  border: 0;
+  border-radius: var(--ff-radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ff-text-primary);
+  background: var(--glass-bg-elevated);
+  backdrop-filter: var(--glass-blur-md);
+  -webkit-backdrop-filter: var(--glass-blur-md);
+  box-shadow:
+    var(--glass-shadow-navbar),
+    var(--glass-highlight-top);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 12px, 0) scale(0.92);
+  transition:
+    opacity var(--dur-base) var(--ease-smooth),
+    visibility var(--dur-base) ease,
+    transform var(--dur-base) var(--ease-spring),
+    color var(--dur-fast) ease;
+}
+
+.ff-fab-top[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.ff-fab-top:hover {
+  color: var(--ff-accent);
+  transform: translate3d(0, -2px, 0) scale(1.02);
+}
+
+.ff-fab-top:active {
+  transform: scale(0.96);
+}
+
+/* Restrained Spring Staggered Entrance */
+.ff-reveal {
+  animation: ff-fade-up 460ms var(--ease-spring) var(--ff-delay, 0ms) both;
+}
+
+@keyframes ff-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Accessibility: Full Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ff-ambient-orb {
+    animation: none !important;
+  }
+
+  .ff-reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .ff-glass-card,
+  .hextra-feature-card,
+  .hextra-card,
+  .ff-btn,
+  .ff-nav-capsule,
+  .ff-nav-indicator,
+  .ff-spotlight-dialog,
+  .ff-fab-top,
+  .ff-toc-indicator {
+    transition-duration: 1ms !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}

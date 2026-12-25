@@ -1,0 +1,296 @@
+/* ==========================================================================
+   06. macOS Spotlight-Grade Frosted Glass Command Palette (Cmd/Ctrl + K)
+   ========================================================================== */
+
+.ff-spotlight-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(3.5rem, 11vh, 7.5rem) 1rem 2rem;
+  background: var(--glass-scrim);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-fast) ease,
+    visibility var(--dur-fast) ease;
+}
+
+.ff-spotlight-overlay[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.ff-spotlight-dialog {
+  width: 100%;
+  max-width: 40rem;
+  max-height: min(72vh, 34rem);
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.5rem;
+  background: var(--glass-bg-elevated);
+  backdrop-filter: var(--glass-blur-lg);
+  -webkit-backdrop-filter: var(--glass-blur-lg);
+  box-shadow:
+    var(--glass-shadow-float),
+    var(--glass-highlight-top),
+    var(--glass-highlight-inner);
+  overflow: hidden;
+  transform: translate3d(0, -10px, 0) scale(0.965);
+  transition: transform var(--dur-base) var(--ease-spring);
+}
+
+.ff-spotlight-overlay[data-open="true"] .ff-spotlight-dialog {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Search Input Row */
+.ff-spotlight-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--glass-border-outer);
+}
+
+.dark .ff-spotlight-header {
+  border-bottom-color: var(--glass-border);
+}
+
+.ff-spotlight-icon {
+  color: var(--ff-accent);
+  flex-shrink: 0;
+}
+
+.ff-spotlight-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ff-text-primary);
+  caret-color: var(--ff-accent);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.ff-spotlight-input::-webkit-search-decoration,
+.ff-spotlight-input::-webkit-search-cancel-button,
+.ff-spotlight-input::-webkit-search-results-button,
+.ff-spotlight-input::-webkit-search-results-decoration {
+  display: none;
+}
+
+.ff-spotlight-input::placeholder {
+  color: var(--ff-text-tertiary);
+  font-weight: 400;
+}
+
+.ff-spotlight-esc {
+  flex-shrink: 0;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--glass-border-outer);
+  border-radius: 0.45rem;
+  background: var(--glass-bg-subtle);
+  color: var(--ff-text-tertiary);
+  font-family: var(--ff-font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dark .ff-spotlight-esc {
+  border-color: var(--glass-border);
+}
+
+/* Scrollable Results Region */
+.ff-spotlight-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: 0.65rem 0.75rem 0.85rem;
+}
+
+.ff-spotlight-group-label {
+  padding: 0.55rem 0.75rem 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ff-text-tertiary);
+}
+
+.ff-spotlight-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.ff-spotlight-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.72rem 0.85rem;
+  border: 0;
+  border-radius: 0.85rem;
+  background: transparent;
+  color: var(--ff-text-primary);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    box-shadow 140ms ease,
+    transform 140ms var(--ease-spring);
+}
+
+.ff-spotlight-item[aria-selected="true"],
+.ff-spotlight-item:hover {
+  background: var(--glass-bg-pill);
+  box-shadow:
+    inset 3px 0 0 var(--ff-accent),
+    0 2px 10px -4px rgba(15, 23, 42, 0.12),
+    0 0 0 1px var(--glass-border-outer);
+}
+
+.dark .ff-spotlight-item[aria-selected="true"],
+.dark .ff-spotlight-item:hover {
+  box-shadow:
+    inset 3px 0 0 var(--ff-accent),
+    0 4px 14px -4px rgba(0, 0, 0, 0.45),
+    0 0 0 1px var(--glass-border);
+}
+
+.ff-spotlight-item-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.ff-spotlight-item-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 0.55rem;
+  flex-shrink: 0;
+  color: var(--ff-text-secondary);
+  background: var(--glass-bg-subtle);
+}
+
+.ff-spotlight-item[aria-selected="true"] .ff-spotlight-item-icon {
+  color: var(--ff-accent);
+  background: var(--ff-accent-soft);
+}
+
+.ff-spotlight-item-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.ff-spotlight-item-title {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ff-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ff-spotlight-item-snippet {
+  display: block;
+  margin-top: 0.14rem;
+  font-size: 0.78rem;
+  color: var(--ff-text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ff-spotlight-item-snippet mark,
+.ff-spotlight-item-title mark {
+  background: var(--ff-accent-soft-strong);
+  color: var(--ff-accent);
+  border-radius: 0.2rem;
+  padding: 0 0.12rem;
+}
+
+.ff-spotlight-item-meta {
+  flex-shrink: 0;
+  font-family: var(--ff-font-mono);
+  font-size: 0.72rem;
+  color: var(--ff-text-tertiary);
+  max-width: 11rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ff-spotlight-empty {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: var(--ff-text-tertiary);
+  font-size: 0.9rem;
+}
+
+/* Footer Hints Bar */
+.ff-spotlight-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 1.2rem;
+  border-top: 1px solid var(--glass-border-outer);
+  font-size: 0.75rem;
+  color: var(--ff-text-tertiary);
+  background: var(--glass-bg-subtle);
+}
+
+.dark .ff-spotlight-footer {
+  border-top-color: var(--glass-border);
+}
+
+.ff-spotlight-hints {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.ff-spotlight-hints kbd {
+  display: inline-block;
+  padding: 0.08rem 0.35rem;
+  margin-right: 0.25rem;
+  border-radius: 0.35rem;
+  border: 1px solid var(--glass-border-outer);
+  background: var(--glass-bg-card);
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.dark .ff-spotlight-hints kbd {
+  border-color: var(--glass-border);
+}
