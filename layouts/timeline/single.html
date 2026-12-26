@@ -58,9 +58,9 @@
               class="ff-year-pill"
               id="ff-tab-y-{{ $entry.year }}"
               aria-controls="ff-panel-y-{{ $entry.year }}"
-              aria-selected="{{ if eq $idx 0 }}true{{ else }}false{{ end }}"
+              aria-selected="false"
               data-ff-year-btn="{{ $entry.year }}"
-              data-active="{{ if eq $idx 0 }}true{{ else }}false{{ end }}"
+              data-active="false"
             >
               <span class="ff-year-pill-num">{{ $entry.year }}</span>
               <span class="ff-year-pill-count">{{ len $entry.events }}</span>
@@ -86,7 +86,7 @@
           type="button"
           class="ff-year-all-btn"
           data-ff-year-all
-          aria-pressed="false"
+          aria-pressed="true"
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect width="7" height="7" x="3" y="3" rx="1.5" />
@@ -108,8 +108,7 @@
           role="tabpanel"
           aria-labelledby="ff-tab-y-{{ $entry.year }}"
           data-ff-year-panel="{{ $entry.year }}"
-          data-active="{{ if eq $idx 0 }}true{{ else }}false{{ end }}"
-          {{ if ne $idx 0 }}hidden{{ end }}
+          data-active="true"
         >
           <header class="ff-year-panel-head">
             <div class="ff-year-panel-title-group">

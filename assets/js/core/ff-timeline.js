@@ -14,7 +14,7 @@
 
     const years = yearButtons.map((btn) => btn.dataset.ffYearBtn);
     let activeYear = years[0];
-    let showAll = false;
+    let showAll = true;
 
     function updateStepButtons() {
       if (!prevBtn || !nextBtn) return;
@@ -108,16 +108,14 @@
     // Honor initial hash (e.g. /timeline/#y-2025 or /timeline/#all)
     function applyHash() {
       const hash = (window.location.hash || "").trim();
-      if (hash === "#all") {
-        showAll = true;
-        syncUI(false, false);
-      } else if (hash.startsWith("#y-")) {
+      if (hash.startsWith("#y-")) {
         const targetYear = hash.slice(3);
         if (years.includes(targetYear)) {
           selectYear(targetYear, { scrollTab: true, updateHash: false });
           return;
         }
       }
+      showAll = true;
       syncUI(false, false);
     }
 
