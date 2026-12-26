@@ -147,6 +147,7 @@ html.ff-theme-transitioning::view-transition-new(root) {
   .ff-btn,
   .ff-nav-capsule,
   .ff-nav-indicator,
+  .ff-nav-indicator-fill,
   .ff-spotlight-dialog,
   .ff-fab-top,
   .ff-toc-indicator {

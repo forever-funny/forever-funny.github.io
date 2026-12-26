@@ -29,7 +29,12 @@
 
     {{/* Center Navigation Links with Fluid Sliding Pill Indicator */}}
     <div class="ff-nav-links" id="ffNavLinks">
-      <div class="ff-nav-indicator" id="ffNavIndicator" aria-hidden="true"></div>
+      <div class="ff-nav-indicator" id="ffNavIndicator" data-tone="home" aria-hidden="true">
+        <span class="ff-nav-indicator-fill ff-nav-indicator-fill--home"></span>
+        <span class="ff-nav-indicator-fill ff-nav-indicator-fill--timeline"></span>
+        <span class="ff-nav-indicator-fill ff-nav-indicator-fill--explore"></span>
+        <span class="ff-nav-indicator-fill ff-nav-indicator-fill--archive"></span>
+      </div>
       {{- $currentPage := . -}}
       {{- range .Site.Menus.main -}}
         {{- $menuType := .Params.type | default "" -}}

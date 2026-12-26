@@ -13,12 +13,31 @@
   {{- end -}}
 {{- end -}}
 
+{{- $tone := "home" -}}
+{{- $pageRef := $item.PageRef | default "" -}}
+{{- if eq $pageRef "/timeline" -}}
+  {{- $tone = "timeline" -}}
+{{- else if eq $pageRef "/explore" -}}
+  {{- $tone = "explore" -}}
+{{- else if eq $pageRef "/blog" -}}
+  {{- $tone = "archive" -}}
+{{- else if eq $pageRef "/" -}}
+  {{- $tone = "home" -}}
+{{- else if strings.Contains $link "/timeline" -}}
+  {{- $tone = "timeline" -}}
+{{- else if strings.Contains $link "/explore" -}}
+  {{- $tone = "explore" -}}
+{{- else if strings.Contains $link "/blog" -}}
+  {{- $tone = "archive" -}}
+{{- end -}}
+
 {{- if $item.HasChildren -}}
 <div class="hx:relative hx:inline-block">
   <button
     title="{{ or (T $item.Identifier) $item.Name | safeHTML }}"
     data-state="closed"
     data-active="{{ if $active }}true{{ else }}false{{ end }}"
+    data-nav-tone="{{ $tone }}"
     class="hextra-nav-menu-toggle ff-nav-link hx:cursor-pointer"
     type="button"
     aria-label="{{ or (T $item.Identifier) $item.Name | safeHTML }}"
@@ -64,6 +83,7 @@
   title="{{ or (T .Identifier) .Name | safeHTML }}"
   href="{{ $link }}"
   data-active="{{ if $active }}true{{ else }}false{{ end }}"
+  data-nav-tone="{{ $tone }}"
   {{ if $external }}target="_blank" rel="noreferrer"{{ end }}
   class="ff-nav-link"
 >

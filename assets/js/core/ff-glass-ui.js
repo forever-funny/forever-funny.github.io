@@ -59,15 +59,26 @@
       const navLinks = Array.from(navLinksWrap.querySelectorAll(".ff-nav-link"));
       const activeLink = navLinks.find((a) => a.dataset.active === "true") || null;
 
+      function setPillTarget(target) {
+        navLinks.forEach((link) => {
+          link.dataset.pillTarget = link === target ? "true" : "false";
+        });
+      }
+
       function moveIndicator(target, immediate) {
         if (!target || navLinksWrap.offsetParent === null) {
           navIndicator.style.opacity = "0";
+          setPillTarget(null);
           return;
         }
         const wrapRect = navLinksWrap.getBoundingClientRect();
         const itemRect = target.getBoundingClientRect();
         const x = itemRect.left - wrapRect.left;
         const w = itemRect.width;
+        const tone = target.dataset.navTone || "home";
+
+        navIndicator.dataset.tone = tone;
+        setPillTarget(target);
 
         if (immediate) {
           const prevTransition = navIndicator.style.transition;
@@ -85,7 +96,12 @@
       }
 
       if (activeLink) {
-        requestAnimationFrame(() => moveIndicator(activeLink, true));
+        requestAnimationFrame(() => {
+          moveIndicator(activeLink, true);
+          navLinksWrap.dataset.pillReady = "true";
+        });
+      } else {
+        navLinksWrap.dataset.pillReady = "true";
       }
 
       navLinks.forEach((link) => {
@@ -98,6 +114,7 @@
           moveIndicator(activeLink, false);
         } else {
           navIndicator.style.opacity = "0";
+          setPillTarget(null);
         }
       });
 
