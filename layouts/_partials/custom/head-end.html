@@ -19,6 +19,16 @@
 {{- end -}}
 
 {{- $isReading := or (and (eq .Section "explore") .IsPage) (and (eq .Section "blog") .IsPage) -}}
+{{- $sectionKind := "default" -}}
+{{- if .IsHome -}}
+  {{- $sectionKind = "home" -}}
+{{- else if eq .Section "explore" -}}
+  {{- $sectionKind = "explore" -}}
+{{- else if eq .Section "blog" -}}
+  {{- $sectionKind = "archive" -}}
+{{- else if or (eq .Type "timeline") (eq .Section "timeline") -}}
+  {{- $sectionKind = "timeline" -}}
+{{- end -}}
 
 {{- $navItems := slice -}}
 {{- range .Site.Menus.main -}}
@@ -54,6 +64,7 @@
   "searchDataUrl" $searchData.RelPermalink
   "lang" .Language.Lang
   "isReading" $isReading
+  "sectionKind" $sectionKind
   "navItems" $navItems
   "langLinks" $langLinks
   "i18n" (dict

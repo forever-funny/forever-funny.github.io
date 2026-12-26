@@ -98,7 +98,7 @@
   color: #ffffff;
   background: var(--ff-accent-gradient-btn);
   box-shadow:
-    0 5px 14px -5px rgba(37, 99, 235, 0.45),
+    0 5px 14px -5px var(--ff-accent-shadow),
     inset 0 1px 0 rgba(255, 255, 255, 0.36);
 }
 
@@ -133,7 +133,7 @@
   color: #ffffff;
   background: var(--ff-accent-gradient-btn);
   box-shadow:
-    0 5px 14px -5px rgba(37, 99, 235, 0.44),
+    0 5px 14px -5px var(--ff-accent-shadow),
     inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
@@ -265,7 +265,7 @@
   color: #ffffff;
   background: var(--ff-accent-gradient-btn);
   box-shadow:
-    0 5px 14px -6px rgba(37, 99, 235, 0.45),
+    0 5px 14px -6px var(--ff-accent-shadow),
     inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
@@ -666,7 +666,7 @@
   font-weight: 700;
   color: #ffffff;
   background: var(--ff-accent-gradient-btn);
-  box-shadow: 0 4px 10px -4px rgba(37, 99, 235, 0.44);
+  box-shadow: 0 4px 10px -4px var(--ff-accent-shadow);
 }
 
 .ff-reading-source {
@@ -1053,7 +1053,7 @@
 .ff-focus-btn[aria-pressed="true"] {
   color: #ffffff;
   background: var(--ff-accent-gradient-btn);
-  box-shadow: 0 5px 14px -5px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow: 0 5px 14px -5px var(--ff-accent-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .ff-drawer-share-btn,
@@ -1097,15 +1097,7 @@
   background: var(--ff-accent-soft);
 }
 
-/* Focus Reading Mode: smoothly hide right TOC and center reading card */
-[data-ff-single][data-focus-mode="true"] > .hextra-toc {
-  display: none !important;
-}
-
-[data-ff-single][data-focus-mode="true"] > .ff-single-article {
-  max-width: 54rem;
-  margin: 0 auto;
-}
+/* Focus Reading Mode layout rules live centrally in 05-inner-pages.css */
 
 /* Standalone Reading Font-Size Scaling */
 [data-ff-single-prose][data-font-size="sm"] {
@@ -1218,7 +1210,7 @@
 .ff-pager-card:hover {
   background: var(--ff-accent-soft);
   box-shadow:
-    0 8px 20px -10px rgba(14, 116, 180, 0.22),
+    0 8px 20px -10px var(--ff-accent-glow),
     0 0 0 1px var(--ff-accent-border);
   transform: translateY(-1px);
 }
@@ -1291,7 +1283,7 @@
   color: #ffffff;
   background: var(--ff-accent-gradient-btn);
   box-shadow:
-    0 14px 32px -8px rgba(37, 99, 235, 0.52),
+    0 14px 32px -8px var(--ff-accent-shadow),
     inset 0 1px 0 rgba(255, 255, 255, 0.40);
   transform: translate3d(-50%, 16px, 0);
   opacity: 0;

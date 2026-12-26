@@ -1,11 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
   <defs>
-    <linearGradient id="sky-grad-dark" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#93e4ff"/>
-      <stop offset="50%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#3b82f6"/>
+    <linearGradient id="aurora-dark-bg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141c33"/>
+      <stop offset="52%" stop-color="#12162b"/>
+      <stop offset="100%" stop-color="#1d1433"/>
+    </linearGradient>
+    <radialGradient id="aurora-dark-halo" cx="50%" cy="50%" r="54%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.34"/>
+      <stop offset="58%" stop-color="#38bdf8" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="aurora-dark-rim" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.38"/>
+      <stop offset="52%" stop-color="#c4b5fd" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#fda4af" stop-opacity="0.30"/>
+    </linearGradient>
+    <linearGradient id="aurora-dark-star" x1="6" y1="6" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="52%" stop-color="#c4b5fd"/>
+      <stop offset="100%" stop-color="#fda4af"/>
     </linearGradient>
   </defs>
-  <rect width="32" height="32" rx="7" fill="url(#sky-grad-dark)"/>
-  <path d="M16 5.5C17 11.4 20.6 15 26.5 16C20.6 17 17 20.6 16 26.5C15 20.6 11.4 17 5.5 16C11.4 15 15 11.4 16 5.5Z" fill="#fff"/>
+  <rect width="32" height="32" rx="7.5" fill="url(#aurora-dark-bg)"/>
+  <rect width="32" height="32" rx="7.5" fill="url(#aurora-dark-halo)"/>
+  <rect x="0.6" y="0.6" width="30.8" height="30.8" rx="7" stroke="url(#aurora-dark-rim)" stroke-width="1.2"/>
+  <path d="M16 5.5C17 11.4 20.6 15 26.5 16C20.6 17 17 20.6 16 26.5C15 20.6 11.4 17 5.5 16C11.4 15 15 11.4 16 5.5Z" fill="url(#aurora-dark-star)"/>
 </svg>

@@ -18,6 +18,9 @@
     if (config.isReading) {
       document.body.dataset.ffReading = "true";
     }
+    if (config.sectionKind) {
+      document.body.dataset.ffSection = config.sectionKind;
+    }
 
     // 0. Portal global fixed overlays out of <footer> directly onto <body>
     ["ffAmbientBackdrop", "ffReadingProgress", "ffFabTop", "ffSpotlight"].forEach((id) => {
@@ -199,10 +202,15 @@
       });
     }
 
-    // 5. Collapse empty TOC rail if present (for standalone pages like Projects/About)
+    // 5. Collapse empty TOC rail if present (for standalone pages or articles without headings)
     const tocNav = document.querySelector(".hextra-toc");
-    if (tocNav && !tocNav.querySelector("a, button")) {
+    if (tocNav && !tocNav.querySelector("ul a")) {
+      tocNav.dataset.ffEmpty = "true";
       tocNav.style.display = "none";
+      const singleLayout = tocNav.closest(".ff-single-layout");
+      if (singleLayout) {
+        singleLayout.dataset.tocEmpty = "true";
+      }
     }
   });
 })();

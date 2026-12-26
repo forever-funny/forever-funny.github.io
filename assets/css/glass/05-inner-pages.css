@@ -51,18 +51,26 @@
   box-shadow: inset 0 0 0 1px var(--ff-accent-border);
 }
 
-/* Single Article Outer Shell: Exact edge-to-edge alignment with the 72rem floating navbar capsule */
+/* Single Article Outer Shell:
+   - Mobile / Tablet (< 1120px): Full-width single column
+   - Medium Desktop (1120px ~ 1439px): Generous 2-column (wide article + compact right TOC)
+   - Wide Desktop (>= 1440px): Symmetric 3-track grid — 64rem article card centered on viewport axis,
+     TOC floating gracefully in the right margin without pushing content off-center */
 .ff-single-layout {
-  max-width: min(var(--hextra-max-page-width, 80rem), 72rem);
+  width: 100%;
+  max-width: min(94vw, var(--ff-max-shell, 84rem));
   margin: 0 auto;
   padding: 0.75rem max(env(safe-area-inset-right), 1rem) 3.5rem max(env(safe-area-inset-left), 1rem);
-  display: flex;
-  align-items: flex-start;
-  gap: 1.35rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  column-gap: 1.5rem;
 }
 
 .ff-single-article {
-  flex: 1;
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
   min-width: 0;
   display: flex;
 }
@@ -70,23 +78,83 @@
 .ff-single-card {
   width: 100%;
   min-width: 0;
-  padding: 2rem clamp(1.35rem, 3.2vw, 2.5rem) 2.75rem !important;
+  padding: 2.15rem clamp(1.35rem, 3.4vw, 3.1rem) 3rem !important;
   margin: 0 !important;
 }
 
 .ff-single-layout > .hextra-toc {
   padding-left: 0 !important;
   padding-right: 0 !important;
-  width: 15.5rem !important;
+  width: 14rem !important;
 }
 
 .ff-single-layout > .hextra-toc > div {
   margin-top: 0 !important;
-  padding: 1.15rem 1.15rem 1rem !important;
+  padding: 1.1rem 1.1rem 0.95rem !important;
 }
 
-/* Collapse empty TOC column on standalone pages so content stays centered */
-.hextra-toc:empty {
+@media (min-width: 1120px) {
+  .ff-single-layout {
+    grid-template-columns: minmax(0, 1fr) 14rem;
+  }
+
+  .ff-single-layout > .hextra-toc:not([data-ff-empty="true"]) {
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+@media (min-width: 1440px) {
+  .ff-single-layout {
+    max-width: min(96vw, 108rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 64rem) minmax(14.5rem, 1fr);
+    column-gap: 1.75rem;
+  }
+
+  .ff-single-layout > .ff-single-article {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .ff-single-layout > .hextra-toc:not([data-ff-empty="true"]) {
+    display: block;
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: start;
+    width: 14.5rem !important;
+  }
+}
+
+/* Focus Reading Mode: hide right TOC and expand centered reading canvas to 72rem */
+.ff-single-layout[data-focus-mode="true"] {
+  max-width: min(92vw, 72rem) !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+.ff-single-layout[data-focus-mode="true"] > .ff-single-article {
+  grid-column: 1 !important;
+  max-width: 100%;
+  margin: 0;
+}
+
+.ff-single-layout[data-focus-mode="true"] > .hextra-toc {
+  display: none !important;
+}
+
+/* Empty TOC fallback: keep article centered cleanly at 64rem */
+.ff-single-layout[data-toc-empty="true"] {
+  max-width: min(94vw, 66rem) !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+.ff-single-layout[data-toc-empty="true"] > .ff-single-article {
+  grid-column: 1 !important;
+}
+
+.ff-single-layout[data-toc-empty="true"] > .hextra-toc,
+.hextra-toc:empty,
+.hextra-toc[data-ff-empty="true"] {
   display: none !important;
 }
 
@@ -451,6 +519,10 @@ footer.hextra-footer {
 
 .dark footer.hextra-footer {
   border-top-color: var(--glass-border);
+}
+
+footer.hextra-footer .hextra-max-footer-width {
+  max-width: var(--ff-max-shell, 84rem);
 }
 
 footer.hextra-footer .hx\:py-12 {

@@ -19,7 +19,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  max-width: min(var(--hextra-max-navbar-width, 80rem), 72rem);
+  max-width: min(var(--hextra-max-navbar-width, 90rem), var(--ff-max-shell, 84rem));
   height: 3.65rem;
   margin: 0 auto;
   padding: 0 0.9rem 0 1rem;
@@ -54,7 +54,7 @@
 
 .ff-nav-wrapper[data-scrolled="true"] .ff-nav-capsule {
   height: 3.3rem;
-  max-width: min(var(--hextra-max-navbar-width, 80rem), 67rem);
+  max-width: min(var(--hextra-max-navbar-width, 90rem), var(--ff-max-nav-scrolled, 78rem));
 }
 
 .ff-nav-wrapper[data-scrolled="true"] .ff-nav-capsule-bg {
@@ -96,26 +96,48 @@
   border-radius: 0.58rem;
   overflow: hidden;
   box-shadow:
-    0 4px 14px -2px rgba(56, 189, 248, 0.42),
+    0 4px 14px -2px rgba(99, 102, 241, 0.36),
+    0 2px 8px -2px rgba(56, 189, 248, 0.34),
     inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 0 0 1px rgba(56, 189, 248, 0.28);
+    0 0 0 1px rgba(139, 92, 246, 0.24);
   transition: box-shadow var(--dur-fast) ease, transform var(--dur-fast) var(--ease-spring);
+}
+
+.dark .ff-brand-logo-shell {
+  box-shadow:
+    0 6px 18px -4px rgba(0, 0, 0, 0.68),
+    0 0 16px -4px rgba(167, 139, 250, 0.32),
+    inset 0 1px 0 rgba(226, 232, 255, 0.20),
+    0 0 0 1px rgba(196, 181, 253, 0.22);
 }
 
 .ff-brand-logo-shell::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0) 52%);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 52%);
   pointer-events: none;
 }
 
+.dark .ff-brand-logo-shell::after {
+  background: linear-gradient(155deg, rgba(226, 232, 255, 0.16) 0%, rgba(255, 255, 255, 0) 48%);
+}
+
 .ff-brand-link:hover .ff-brand-logo-shell {
-  transform: scale(1.04);
+  transform: scale(1.05);
   box-shadow:
-    0 6px 18px -2px rgba(56, 189, 248, 0.52),
+    0 6px 20px -2px rgba(139, 92, 246, 0.44),
+    0 3px 10px -2px rgba(56, 189, 248, 0.38),
     inset 0 1px 0 rgba(255, 255, 255, 0.65),
-    0 0 0 1px rgba(56, 189, 248, 0.38);
+    0 0 0 1px rgba(139, 92, 246, 0.36);
+}
+
+.dark .ff-brand-link:hover .ff-brand-logo-shell {
+  box-shadow:
+    0 8px 22px -4px rgba(0, 0, 0, 0.72),
+    0 0 20px -3px rgba(196, 181, 253, 0.44),
+    inset 0 1px 0 rgba(226, 232, 255, 0.28),
+    0 0 0 1px rgba(196, 181, 253, 0.38);
 }
 
 .ff-brand-logo-shell img {

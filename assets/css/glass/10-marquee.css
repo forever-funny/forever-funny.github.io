@@ -1,0 +1,875 @@
+/* ==========================================================================
+   10. Homepage Dual-Row Marquee Card Wall (Spotlight Focus) & Slim Quick Dock
+   ========================================================================== */
+
+.ff-marquee-showcase {
+  position: relative;
+  width: 100%;
+  margin: 0.25rem 0 2.25rem;
+}
+
+.ff-marquee-bar-wrap {
+  padding-top: 0 !important;
+  padding-bottom: 0.9rem !important;
+}
+
+.ff-marquee-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.25rem;
+}
+
+/* Module Filter Segmented Pills */
+.ff-marquee-filters {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.26rem;
+  border-radius: var(--ff-radius-pill);
+  background: var(--glass-bg-card);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  box-shadow:
+    var(--glass-shadow-card),
+    var(--glass-highlight-top),
+    var(--glass-highlight-inner);
+}
+
+.ff-marquee-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.42rem 0.9rem;
+  border: 0;
+  border-radius: var(--ff-radius-pill);
+  background: transparent;
+  color: var(--ff-text-secondary);
+  font-size: 0.83rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-spring);
+}
+
+.ff-marquee-filter:hover {
+  color: var(--ff-text-primary);
+}
+
+.ff-marquee-filter-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.ff-marquee-filter-dot--aurora {
+  background: var(--ff-aurora-gradient);
+}
+
+.ff-marquee-filter-dot--sky {
+  background: var(--ff-sky-gradient);
+}
+
+.ff-marquee-filter-dot--coral {
+  background: var(--ff-coral-gradient);
+}
+
+.ff-marquee-filter-num {
+  font-family: var(--ff-font-mono);
+  font-size: 0.72rem;
+  opacity: 0.72;
+}
+
+.ff-marquee-filter--all[data-active="true"] {
+  color: #ffffff;
+  background: var(--ff-aurora-gradient);
+  box-shadow:
+    0 6px 16px -6px var(--ff-violet-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+.ff-marquee-filter--explore[data-active="true"] {
+  color: #ffffff;
+  background: var(--ff-sky-gradient-btn);
+  box-shadow:
+    0 6px 16px -6px var(--ff-sky-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+.ff-marquee-filter--archive[data-active="true"] {
+  color: #ffffff;
+  background: var(--ff-coral-gradient-btn);
+  box-shadow:
+    0 6px 16px -6px var(--ff-coral-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+.ff-marquee-filter[data-active="true"] .ff-marquee-filter-dot {
+  background: #ffffff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+}
+
+.ff-marquee-filter[data-active="true"] .ff-marquee-filter-num {
+  opacity: 0.92;
+}
+
+/* Right Hint + Quick Section Links */
+.ff-marquee-meta-right {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.95rem;
+}
+
+.ff-marquee-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--ff-text-tertiary);
+}
+
+.ff-marquee-live-dot {
+  width: 0.44rem;
+  height: 0.44rem;
+  border-radius: 9999px;
+  background: var(--ff-aurora-gradient);
+  animation: ff-live-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes ff-live-pulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
+.ff-marquee-jump-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ff-marquee-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24rem;
+  padding: 0.32rem 0.75rem;
+  border-radius: var(--ff-radius-pill);
+  font-size: 0.79rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--glass-bg-card);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  box-shadow: 0 0 0 1px var(--glass-border-outer);
+  transition:
+    color var(--dur-fast) ease,
+    background-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-spring);
+}
+
+.ff-marquee-jump--explore {
+  color: var(--ff-sky);
+}
+
+.ff-marquee-jump--explore:hover {
+  background: var(--ff-sky-soft);
+  box-shadow: 0 0 0 1px var(--ff-sky-border);
+  transform: translateY(-1px);
+}
+
+.ff-marquee-jump--archive {
+  color: var(--ff-coral);
+}
+
+.ff-marquee-jump--archive:hover {
+  background: var(--ff-coral-soft);
+  box-shadow: 0 0 0 1px var(--ff-coral-border);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Full-Bleed Marquee Stage with Smooth Edge Fade Masks
+   ========================================================================== */
+
+.ff-marquee-stage {
+  position: relative;
+  width: 100%;
+  max-width: 120rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 5.5%,
+    #000 94.5%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 5.5%,
+    #000 94.5%,
+    transparent 100%
+  );
+}
+
+@media (max-width: 767px) {
+  .ff-marquee-stage {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000 3%,
+      #000 97%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000 3%,
+      #000 97%,
+      transparent 100%
+    );
+  }
+}
+
+.ff-marquee-row {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 1.05rem 0;
+  margin: -0.35rem 0;
+}
+
+.ff-marquee-track {
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+  will-change: transform;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-duration: var(--ff-mq-duration, 42s);
+}
+
+.ff-marquee-row[data-direction="left"] .ff-marquee-track {
+  animation-name: ff-marquee-left;
+}
+
+.ff-marquee-row[data-direction="right"] .ff-marquee-track {
+  animation-name: ff-marquee-right;
+}
+
+/* Pause ONLY the interacted row while hovering or focusing inside */
+.ff-marquee-row:hover .ff-marquee-track,
+.ff-marquee-row:focus-within .ff-marquee-track,
+.ff-marquee-row.is-spotlight .ff-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes ff-marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes ff-marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ff-marquee-group {
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+  gap: 1.15rem;
+  padding-right: 1.15rem;
+}
+
+/* ==========================================================================
+   Marquee Liquid Glass Article Cards (Explore = Sky Blue, Notes = Coral Peach)
+   ========================================================================== */
+
+.ff-marquee-card {
+  --mx: 50%;
+  --my: 0%;
+  --card-accent: var(--ff-sky);
+  --card-accent-soft: var(--ff-sky-soft);
+  --card-accent-border: var(--ff-sky-border);
+  --card-accent-glow: var(--ff-sky-glow);
+  --card-accent-grad: var(--ff-sky-gradient);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.72rem;
+  width: clamp(19rem, 23vw, 22.5rem);
+  min-height: 11.75rem;
+  padding: 1.25rem 1.35rem 1.15rem;
+  border-radius: var(--ff-radius-lg);
+  text-decoration: none;
+  color: var(--ff-text-primary);
+  background: var(--glass-bg-card);
+  backdrop-filter: var(--glass-blur-md);
+  -webkit-backdrop-filter: var(--glass-blur-md);
+  box-shadow:
+    var(--glass-shadow-card),
+    var(--glass-highlight-top),
+    var(--glass-highlight-inner);
+  overflow: hidden;
+  flex-shrink: 0;
+  z-index: 1;
+  transform-style: preserve-3d;
+  transition:
+    transform 340ms var(--ease-spring),
+    opacity 280ms var(--ease-smooth),
+    filter 280ms var(--ease-smooth),
+    background-color var(--dur-base) var(--ease-smooth),
+    box-shadow var(--dur-base) var(--ease-smooth);
+}
+
+.ff-marquee-card--explore {
+  --card-accent: var(--ff-sky);
+  --card-accent-soft: var(--ff-sky-soft);
+  --card-accent-border: var(--ff-sky-border);
+  --card-accent-glow: var(--ff-sky-glow);
+  --card-accent-grad: var(--ff-sky-gradient);
+}
+
+.ff-marquee-card--archive {
+  --card-accent: var(--ff-coral);
+  --card-accent-soft: var(--ff-coral-soft);
+  --card-accent-border: var(--ff-coral-border);
+  --card-accent-glow: var(--ff-coral-glow);
+  --card-accent-grad: var(--ff-coral-gradient);
+}
+
+/* Top thin module color ribbon */
+.ff-marquee-card-accent {
+  position: absolute;
+  top: 0;
+  left: 1.25rem;
+  right: 1.25rem;
+  height: 3px;
+  border-radius: 0 0 9999px 9999px;
+  background: var(--card-accent-grad);
+  opacity: 0.72;
+  transition:
+    opacity var(--dur-fast) ease,
+    left var(--dur-base) var(--ease-spring),
+    right var(--dur-base) var(--ease-spring);
+  z-index: 2;
+}
+
+/* Pointer-following Liquid Glass specular highlight */
+.ff-marquee-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    320px circle at var(--mx) var(--my),
+    var(--glass-sheen-color) 0%,
+    var(--card-accent-soft) 40%,
+    transparent 72%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) ease;
+  z-index: 0;
+}
+
+/* Module-colored glowing refractive rim on hover */
+.ff-marquee-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: radial-gradient(
+    260px circle at var(--mx) var(--my),
+    var(--card-accent),
+    var(--card-accent-border) 55%,
+    transparent 82%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) ease;
+  z-index: 1;
+}
+
+.ff-marquee-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Spotlight Focus: soften sibling cards in the same row */
+.ff-marquee-row.is-spotlight .ff-marquee-card:not(.is-hovered):not(:hover):not(:focus-visible),
+.ff-marquee-row:has(.ff-marquee-card:hover) .ff-marquee-card:not(:hover) {
+  opacity: 0.48;
+  filter: saturate(0.80);
+  transform: scale(0.982);
+}
+
+/* Active Hovered / Focused Card: Lift + Scale + Glow */
+.ff-marquee-card.is-hovered,
+.ff-marquee-card:hover,
+.ff-marquee-card:focus-visible {
+  z-index: 12;
+  opacity: 1 !important;
+  filter: none !important;
+  background: var(--glass-bg-card-hover);
+  box-shadow:
+    0 24px 48px -14px rgba(15, 23, 42, 0.22),
+    0 10px 26px -6px var(--card-accent-glow),
+    0 0 0 1.5px var(--card-accent-border),
+    var(--glass-highlight-top);
+  transform: translate3d(0, -6px, 0) scale(1.045);
+  outline: none;
+}
+
+.dark .ff-marquee-card.is-hovered,
+.dark .ff-marquee-card:hover,
+.dark .ff-marquee-card:focus-visible {
+  box-shadow:
+    0 26px 56px -14px rgba(0, 0, 0, 0.72),
+    0 10px 30px -6px var(--card-accent-glow),
+    0 0 0 1.5px var(--card-accent-border),
+    var(--glass-highlight-top);
+}
+
+.ff-marquee-card.is-hovered::before,
+.ff-marquee-card.is-hovered::after,
+.ff-marquee-card:hover::before,
+.ff-marquee-card:hover::after,
+.ff-marquee-card:focus-visible::before,
+.ff-marquee-card:focus-visible::after {
+  opacity: 1;
+}
+
+.ff-marquee-card.is-hovered .ff-marquee-card-accent,
+.ff-marquee-card:hover .ff-marquee-card-accent {
+  opacity: 1;
+  left: 0.75rem;
+  right: 0.75rem;
+}
+
+.ff-marquee-card:active {
+  transform: translate3d(0, -2px, 0) scale(0.985) !important;
+  transition-duration: 100ms;
+}
+
+/* Pointerdown Click Micro-Ripple */
+.ff-card-ripple {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 3;
+  background: radial-gradient(circle, var(--card-accent-glow) 0%, transparent 72%);
+  transform: translate(-50%, -50%) scale(0);
+  animation: ff-card-ripple-pop 520ms var(--ease-smooth) forwards;
+}
+
+@keyframes ff-card-ripple-pop {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.8);
+  }
+}
+
+/* Card Header / Badge / Meta */
+.ff-marquee-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.ff-marquee-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  padding: 0.18rem 0.62rem;
+  border-radius: var(--ff-radius-pill);
+  font-size: 0.72rem;
+  font-weight: 680;
+  letter-spacing: 0.01em;
+  color: var(--card-accent);
+  background: var(--card-accent-soft);
+  border: 1px solid var(--card-accent-border);
+}
+
+.ff-marquee-badge-dot {
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 9999px;
+  background: var(--card-accent-grad);
+}
+
+.ff-marquee-card-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-family: var(--ff-font-mono);
+  font-size: 0.72rem;
+  color: var(--ff-text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ff-marquee-star {
+  color: var(--ff-coral);
+  font-size: 0.78rem;
+}
+
+/* Card Body */
+.ff-marquee-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  flex: 1;
+}
+
+.ff-marquee-card-title {
+  margin: 0;
+  font-size: 1.03rem;
+  font-weight: 680;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: var(--ff-text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color var(--dur-fast) ease;
+}
+
+.ff-marquee-card:hover .ff-marquee-card-title {
+  color: var(--card-accent);
+}
+
+.ff-marquee-card-desc {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.58;
+  color: var(--ff-text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Card Footer */
+.ff-marquee-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--glass-border-outer);
+}
+
+.ff-marquee-card-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+  min-width: 0;
+}
+
+.ff-marquee-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.5rem;
+  border-radius: var(--ff-radius-pill);
+  font-size: 0.71rem;
+  font-weight: 550;
+  color: var(--ff-text-secondary);
+  background: var(--glass-bg-subtle);
+  box-shadow: 0 0 0 1px var(--glass-border-outer);
+}
+
+.ff-marquee-card-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: var(--ff-radius-pill);
+  flex-shrink: 0;
+  color: var(--ff-text-tertiary);
+  background: var(--glass-bg-subtle);
+  box-shadow: 0 0 0 1px var(--glass-border-outer);
+  transition:
+    color var(--dur-fast) ease,
+    background-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-spring);
+}
+
+.ff-marquee-card:hover .ff-marquee-card-arrow {
+  color: #ffffff;
+  background: var(--card-accent);
+  box-shadow: 0 4px 12px -3px var(--card-accent-glow);
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   Bottom Slim Quick-Access Dock (Timeline Years + Curated Tags + Spotlight)
+   ========================================================================== */
+
+.ff-home-dock-wrap {
+  padding-top: 0 !important;
+  padding-bottom: 1.5rem !important;
+}
+
+.ff-home-dock {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.25rem;
+  padding: 0.85rem 1.2rem;
+  border-radius: var(--ff-radius-lg);
+}
+
+.ff-dock-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ff-dock-group--tags {
+  flex: 1;
+  min-width: 12rem;
+}
+
+.ff-dock-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 680;
+  color: var(--ff-text-tertiary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ff-dock-label--violet {
+  color: var(--ff-violet);
+}
+
+.ff-dock-label--violet:hover {
+  color: var(--ff-violet-hover);
+}
+
+.ff-dock-pills {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.ff-dock-year-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.68rem;
+  border-radius: var(--ff-radius-pill);
+  font-family: var(--ff-font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ff-violet);
+  text-decoration: none;
+  background: var(--ff-violet-soft);
+  border: 1px solid var(--ff-violet-border);
+  transition:
+    color var(--dur-fast) ease,
+    background var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-spring),
+    box-shadow var(--dur-fast) ease;
+}
+
+.ff-dock-year-pill:hover {
+  color: #ffffff;
+  background: var(--ff-violet-gradient-btn);
+  box-shadow: 0 6px 14px -5px var(--ff-violet-shadow);
+  transform: translateY(-1px);
+}
+
+.ff-dock-more-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.28rem 0.62rem;
+  border-radius: var(--ff-radius-pill);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ff-text-secondary);
+  text-decoration: none;
+  background: var(--glass-bg-subtle);
+  box-shadow: 0 0 0 1px var(--glass-border-outer);
+  transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-spring);
+}
+
+.ff-dock-more-pill:hover {
+  color: var(--ff-violet);
+  background: var(--ff-violet-soft);
+  transform: translateX(2px);
+}
+
+.ff-dock-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.68rem;
+  border-radius: var(--ff-radius-pill);
+  font-size: 0.78rem;
+  font-weight: 550;
+  color: var(--ff-text-secondary);
+  text-decoration: none;
+  background: var(--glass-bg-subtle);
+  box-shadow: 0 0 0 1px var(--glass-border-outer);
+  transition:
+    color var(--dur-fast) ease,
+    background-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-spring);
+}
+
+.ff-dock-tag-pill--explore:hover {
+  color: var(--ff-sky);
+  background: var(--ff-sky-soft);
+  box-shadow: 0 0 0 1px var(--ff-sky-border);
+  transform: translateY(-1px);
+}
+
+.ff-dock-tag-pill--archive:hover {
+  color: var(--ff-coral);
+  background: var(--ff-coral-soft);
+  box-shadow: 0 0 0 1px var(--ff-coral-border);
+  transform: translateY(-1px);
+}
+
+.ff-dock-divider {
+  width: 1px;
+  height: 1.5rem;
+  background: var(--glass-border-outer);
+  flex-shrink: 0;
+}
+
+@media (max-width: 1023px) {
+  .ff-dock-divider {
+    display: none;
+  }
+
+  .ff-home-dock {
+    padding: 1rem 1.05rem;
+  }
+}
+
+.ff-dock-search-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.78rem 0.42rem 0.85rem;
+  border: 0;
+  border-radius: var(--ff-radius-pill);
+  background: var(--glass-bg-subtle);
+  color: var(--ff-text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 0 0 1px var(--glass-border-outer);
+  transition:
+    background-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-spring);
+}
+
+.dark .ff-dock-search-btn {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 1px var(--glass-border);
+}
+
+.ff-dock-search-btn:hover {
+  background: var(--glass-bg-pill);
+  color: var(--ff-text-primary);
+  box-shadow: 0 0 0 1px var(--ff-violet-border);
+  transform: translateY(-1px);
+}
+
+.ff-dock-search-btn kbd {
+  padding: 0.12rem 0.42rem;
+  border-radius: 0.42rem;
+  font-size: 0.7rem;
+  font-weight: 650;
+  color: var(--ff-violet);
+  background: var(--ff-violet-soft);
+  border: 1px solid var(--ff-violet-border);
+}
+
+/* Accessibility: Reduced Motion Fallback -> Smooth Horizontal Scroll Strip */
+@media (prefers-reduced-motion: reduce) {
+  .ff-marquee-stage {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .ff-marquee-row {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .ff-marquee-track {
+    animation: none !important;
+  }
+
+  .ff-marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+
+  .ff-marquee-card {
+    scroll-snap-align: start;
+  }
+
+  .ff-marquee-live-dot {
+    animation: none;
+  }
+}

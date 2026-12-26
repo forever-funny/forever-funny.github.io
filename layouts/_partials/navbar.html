@@ -18,8 +18,8 @@
     <a class="ff-brand-link" href="{{ $logoLink }}" aria-label="{{ .Site.Title }}">
       {{- if (.Site.Params.navbar.displayLogo | default true) -}}
         <span class="ff-brand-logo-shell">
-          <img class="ff-logo-light hx:block hx:dark:hidden" src="{{ $logoPath | relURL }}?v=3" alt="{{ cond $displayTitle `Logo` .Site.Title }}" height="{{ $logoHeight }}" width="{{ $logoWidth }}" />
-          <img class="ff-logo-dark hx:hidden hx:dark:block" src="{{ $logoDarkPath | relURL }}?v=3" alt="{{ cond $displayTitle `Dark Logo` .Site.Title }}" height="{{ $logoHeight }}" width="{{ $logoWidth }}" />
+          <img class="ff-logo-light hx:block hx:dark:hidden" src="{{ $logoPath | relURL }}?v=4" alt="{{ cond $displayTitle `Logo` .Site.Title }}" height="{{ $logoHeight }}" width="{{ $logoWidth }}" />
+          <img class="ff-logo-dark hx:hidden hx:dark:block" src="{{ $logoDarkPath | relURL }}?v=4" alt="{{ cond $displayTitle `Dark Logo` .Site.Title }}" height="{{ $logoHeight }}" width="{{ $logoWidth }}" />
         </span>
       {{- end -}}
       {{- if $displayTitle -}}

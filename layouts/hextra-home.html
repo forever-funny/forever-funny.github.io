@@ -14,226 +14,327 @@
     {{- $blogPages = .RegularPagesRecursive.ByDate.Reverse -}}
   {{- end -}}
 
+  {{/* Build normalized interleaved cards from Explore + Notes so Sky Blue & Coral Peach alternate smoothly */}}
+  {{- $exploreCards := slice -}}
+  {{- range $explorePages -}}
+    {{- $desc := partial "utils/page-description" . -}}
+    {{- $dateStr := cond .Date.IsZero "" (.Date.Format "2006.01") -}}
+    {{- $meta := .Params.duration | default (.Params.difficulty | default "") -}}
+    {{- $tags := slice -}}
+    {{- with .Params.tags -}}
+      {{- $tags = first 2 . -}}
+    {{- end -}}
+    {{- $exploreCards = $exploreCards | append (dict
+      "kind" "explore"
+      "title" .Title
+      "url" .RelPermalink
+      "desc" $desc
+      "date" $dateStr
+      "meta" $meta
+      "featured" false
+      "tags" $tags
+    ) -}}
+  {{- end -}}
+
+  {{- $archiveCards := slice -}}
+  {{- range $blogPages -}}
+    {{- $desc := "" -}}
+    {{- with .Params.takeaways -}}
+      {{- if gt (len .) 0 -}}
+        {{- $desc = index . 0 -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if not $desc -}}
+      {{- $desc = partial "utils/page-description" . -}}
+    {{- end -}}
+    {{- $dateStr := cond .Date.IsZero "" (.Date.Format "2006.01") -}}
+    {{- $readMin := .Params.readTime | default (cond (gt .ReadingTime 0) .ReadingTime 1) -}}
+    {{- $meta := .Params.source | default (printf (T "ffReadMinutes" | default "约 %d 分钟") $readMin) -}}
+    {{- $tags := slice -}}
+    {{- with .Params.tags -}}
+      {{- $tags = first 2 . -}}
+    {{- end -}}
+    {{- $archiveCards = $archiveCards | append (dict
+      "kind" "archive"
+      "title" .Title
+      "url" .RelPermalink
+      "desc" $desc
+      "date" $dateStr
+      "meta" $meta
+      "featured" (.Params.featured | default false)
+      "tags" $tags
+    ) -}}
+  {{- end -}}
+
+  {{- $mixedCards := slice -}}
+  {{- $maxLen := len $exploreCards -}}
+  {{- if gt (len $archiveCards) $maxLen -}}
+    {{- $maxLen = len $archiveCards -}}
+  {{- end -}}
+  {{- if gt $maxLen 0 -}}
+    {{- range seq 0 (sub $maxLen 1) -}}
+      {{- if lt . (len $exploreCards) -}}
+        {{- $mixedCards = $mixedCards | append (index $exploreCards .) -}}
+      {{- end -}}
+      {{- if lt . (len $archiveCards) -}}
+        {{- $mixedCards = $mixedCards | append (index $archiveCards .) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $totalCount := len $mixedCards -}}
+  {{- $row2Cards := slice -}}
+  {{- if gt $totalCount 1 -}}
+    {{- $offset := div $totalCount 2 -}}
+    {{- range seq $offset (sub $totalCount 1) -}}
+      {{- $row2Cards = $row2Cards | append (index $mixedCards .) -}}
+    {{- end -}}
+    {{- range seq 0 (sub $offset 1) -}}
+      {{- $row2Cards = $row2Cards | append (index $mixedCards .) -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $row2Cards = $mixedCards -}}
+  {{- end -}}
+
+  {{- $exploreTagLabel := T "ffMarqueeExploreTag" | default "探索 · 教程" -}}
+  {{- $archiveTagLabel := T "ffMarqueeArchiveTag" | default "沉淀 · 阅读" -}}
+
   {{/* Keep mobile sidebar drawer wired for Hextra's hamburger menu */}}
   {{ partial "sidebar.html" (dict "context" . "disableSidebar" true) }}
 
-  <main id="content" class="ff-home-shell">
-    {{/* Hero Section */}}
-    <section class="ff-hero">
-      <div class="ff-hero-badge ff-reveal" style="--ff-delay: 0ms;">
-        <span class="ff-hero-badge-dot" aria-hidden="true"></span>
-        <span>{{ if $isZh }}个人站点 · 时间线、探索与沉淀{{ else }}Personal site · timeline, explore & notes{{ end }}</span>
-      </div>
+  <main id="content" class="ff-home-main">
+    {{/* 1. Compact Sunrise Aurora Hero */}}
+    <section class="ff-home-shell ff-home-hero-wrap">
+      <div class="ff-hero ff-hero--compact">
+        <div class="ff-hero-badge ff-reveal" style="--ff-delay: 0ms;">
+          <span class="ff-hero-badge-dot" aria-hidden="true"></span>
+          <span>{{ if $isZh }}个人站点 · 时间线、探索与沉淀{{ else }}Personal site · timeline, explore & notes{{ end }}</span>
+        </div>
 
-      <h1 class="ff-hero-title ff-reveal" style="--ff-delay: 40ms;">
-        {{ if $isZh }}你好，欢迎来到这里{{ else }}Hello, welcome{{ end }}
-      </h1>
+        <h1 class="ff-hero-title ff-reveal" style="--ff-delay: 40ms;">
+          {{ if $isZh }}你好，欢迎来到这里{{ else }}Hello, welcome{{ end }}
+        </h1>
 
-      <p class="ff-hero-subtitle ff-reveal" style="--ff-delay: 80ms;">
-        {{ if $isZh }}按年记录个人轨迹，把技术探索与随手收藏的书单、站点整理在触手可及的地方，少一点层级跳转，多一点顺手直达。{{ else }}A year-by-year personal timeline alongside flat, filterable technical explorations and everyday notes — built for direct access with minimal drill-down.{{ end }}
-      </p>
+        <p class="ff-hero-subtitle ff-reveal" style="--ff-delay: 80ms;">
+          {{ if $isZh }}把技术探索的实用指南与静心沉淀的精选好文铺在眼前，少一点层级跳转，多一点顺手直达。{{ else }}Practical guides and curated essays flowing right at your fingertips — built for discovery and direct access.{{ end }}
+        </p>
 
-      <div class="ff-hero-actions ff-reveal" style="--ff-delay: 120ms;">
-        <a href="{{ "timeline/" | relLangURL }}" class="ff-btn ff-btn--primary">
-          <span>{{ if $isZh }}浏览时间线{{ else }}View timeline{{ end }}</span>
-          <svg class="ff-btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14" />
-            <path d="m12 5 7 7-7 7" />
-          </svg>
-        </a>
-        <a href="{{ "explore/" | relLangURL }}" class="ff-btn ff-btn--glass">
-          <span>{{ if $isZh }}进入探索{{ else }}Explore notes{{ end }}</span>
-        </a>
+        <div class="ff-hero-actions ff-reveal" style="--ff-delay: 120ms;">
+          <a href="{{ "explore/" | relLangURL }}" class="ff-btn ff-btn--primary">
+            <span>{{ if $isZh }}进入探索{{ else }}Explore guides{{ end }}</span>
+            <svg class="ff-btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+          <a href="{{ "blog/" | relLangURL }}" class="ff-btn ff-btn--coral-glass">
+            <span>{{ if $isZh }}静心沉淀{{ else }}Curated notes{{ end }}</span>
+          </a>
+          <a href="{{ "timeline/" | relLangURL }}" class="ff-btn ff-btn--violet-glass">
+            <span>{{ if $isZh }}浏览时间线{{ else }}Timeline{{ end }}</span>
+          </a>
+        </div>
       </div>
     </section>
 
-    {{/* Asymmetric 12-Column Liquid Glass Bento Grid (Row 1: 7+5, Row 2: 6+6) */}}
-    <section class="ff-bento-grid" aria-label="{{ if $isZh }}站点内容导航{{ else }}Site overview{{ end }}">
-      {{/* Card 1 (7-col): Year-by-Year Personal Timeline Quick Jump */}}
-      <div class="ff-glass-card ff-bento-card ff-bento-span-7 ff-reveal" style="--ff-delay: 150ms;">
-        <div class="ff-bento-head">
-          <div>
-            <div class="ff-bento-title-row">
-              <h2 class="ff-bento-title">
-                <a href="{{ "timeline/" | relLangURL }}">{{ if $isZh }}时间线{{ else }}Timeline{{ end }}</a>
-              </h2>
-              <span class="ff-bento-badge">
-                {{ if $isZh }}{{ len $timeline }} 个年份{{ else }}{{ len $timeline }} years{{ end }}
-              </span>
+    {{/* 2. Full-Width Dual-Row Opposite-Direction Infinite Scrolling Showcase */}}
+    {{- if gt $totalCount 0 -}}
+      <section
+        class="ff-marquee-showcase ff-reveal"
+        style="--ff-delay: 150ms;"
+        data-ff-marquee
+        aria-label="{{ if $isZh }}探索与沉淀精选动态卡片墙{{ else }}Explore and Notes showcase{{ end }}"
+      >
+        <div class="ff-home-shell ff-marquee-bar-wrap">
+          <div class="ff-marquee-bar">
+            <div class="ff-marquee-filters" role="tablist" aria-label="{{ if $isZh }}按栏目筛选卡片{{ else }}Filter showcase cards{{ end }}">
+              <button type="button" role="tab" class="ff-marquee-filter ff-marquee-filter--all" data-ff-mq-filter="all" data-active="true" aria-selected="true">
+                <span class="ff-marquee-filter-dot ff-marquee-filter-dot--aurora" aria-hidden="true"></span>
+                <span>{{ T "ffMarqueeAll" | default "全部内容" }}</span>
+                <span class="ff-marquee-filter-num">{{ $totalCount }}</span>
+              </button>
+              <button type="button" role="tab" class="ff-marquee-filter ff-marquee-filter--explore" data-ff-mq-filter="explore" data-active="false" aria-selected="false">
+                <span class="ff-marquee-filter-dot ff-marquee-filter-dot--sky" aria-hidden="true"></span>
+                <span>{{ T "ffMarqueeExplore" | default "探索" }}</span>
+                <span class="ff-marquee-filter-num">{{ len $exploreCards }}</span>
+              </button>
+              <button type="button" role="tab" class="ff-marquee-filter ff-marquee-filter--archive" data-ff-mq-filter="archive" data-active="false" aria-selected="false">
+                <span class="ff-marquee-filter-dot ff-marquee-filter-dot--coral" aria-hidden="true"></span>
+                <span>{{ T "ffMarqueeArchive" | default "沉淀" }}</span>
+                <span class="ff-marquee-filter-num">{{ len $archiveCards }}</span>
+              </button>
             </div>
-            <p class="ff-bento-subtitle">
-              {{ if $isZh }}按年展开的个人经历与关键节点，点击年份直达对应阶段{{ else }}Year-by-year milestones — jump directly into any year{{ end }}
-            </p>
+
+            <div class="ff-marquee-meta-right">
+              <span class="ff-marquee-hint">
+                <span class="ff-marquee-live-dot" aria-hidden="true"></span>
+                <span>{{ T "ffMarqueeHint" | default "悬浮聚焦 · 点击直达详情" }}</span>
+              </span>
+              <div class="ff-marquee-jump-links">
+                <a href="{{ "explore/" | relLangURL }}" class="ff-marquee-jump ff-marquee-jump--explore">
+                  <span>{{ if $isZh }}全部探索{{ else }}All Explore{{ end }}</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+                <a href="{{ "blog/" | relLangURL }}" class="ff-marquee-jump ff-marquee-jump--archive">
+                  <span>{{ if $isZh }}全部沉淀{{ else }}All Notes{{ end }}</span>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+            </div>
           </div>
-          <a
-            href="{{ "timeline/" | relLangURL }}"
-            class="ff-bento-corner-link"
-            aria-label="{{ T "ffBentoViewAll" | default "View all" }}"
-            title="{{ T "ffBentoViewAll" | default "View all" }}"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7 17 17 7" />
-              <path d="M7 7h10v10" />
-            </svg>
-          </a>
         </div>
 
-        <div class="ff-bento-list">
-          {{- range first 3 $timeline -}}
-            <a href="{{ "timeline/" | relLangURL }}#y-{{ .year }}" class="ff-bento-row">
-              <div class="ff-bento-row-main ff-bento-year-row">
-                <span class="ff-bento-year-tag">{{ .year }}</span>
-                <div class="ff-bento-row-text">
-                  <div class="ff-bento-row-title">{{ .headline }}</div>
-                  <div class="ff-bento-row-desc">
-                    {{ printf (T "ffTimelineEventsCount" | default "%d events") (len .events) }}{{ with index .events 0 }} · {{ .title }}{{ end }}
-                  </div>
-                </div>
+        <div class="ff-marquee-stage">
+          {{/* Row 1: Flows Left */}}
+          <div class="ff-marquee-row" data-ff-mq-row data-direction="left">
+            <div class="ff-marquee-track" data-ff-mq-track>
+              <div class="ff-marquee-group" data-ff-mq-group>
+                {{- range $mixedCards -}}
+                  {{- template "ff-marquee-card" (dict "card" . "exploreTag" $exploreTagLabel "archiveTag" $archiveTagLabel) -}}
+                {{- end -}}
               </div>
-              <svg class="ff-bento-row-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m9 18 6-6-6-6" />
+            </div>
+          </div>
+
+          {{/* Row 2: Flows Right (offset order) */}}
+          <div class="ff-marquee-row" data-ff-mq-row data-direction="right">
+            <div class="ff-marquee-track" data-ff-mq-track>
+              <div class="ff-marquee-group" data-ff-mq-group>
+                {{- range $row2Cards -}}
+                  {{- template "ff-marquee-card" (dict "card" . "exploreTag" $exploreTagLabel "archiveTag" $archiveTagLabel) -}}
+                {{- end -}}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    {{- end -}}
+
+    {{/* 3. Bottom Slim Quick-Access Dock (Timeline Years + Top Tags + Global Spotlight Search) */}}
+    <section class="ff-home-shell ff-home-dock-wrap ff-reveal" style="--ff-delay: 220ms;" aria-label="{{ if $isZh }}快捷入口{{ else }}Quick shortcuts{{ end }}">
+      <div class="ff-glass-card ff-home-dock">
+        {{/* Timeline Quick Years */}}
+        <div class="ff-dock-group ff-dock-group--timeline">
+          <a href="{{ "timeline/" | relLangURL }}" class="ff-dock-label ff-dock-label--violet">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <polyline points="12 7 12 12 15.5 14" />
+            </svg>
+            <span>{{ T "ffDockTimeline" | default "时间线" }}</span>
+          </a>
+          <div class="ff-dock-pills">
+            {{- range first 3 $timeline -}}
+              <a href="{{ "timeline/" | relLangURL }}#y-{{ .year }}" class="ff-dock-year-pill" title="{{ .headline }}">
+                <span>{{ .year }}</span>
+              </a>
+            {{- end -}}
+            <a href="{{ "timeline/" | relLangURL }}" class="ff-dock-more-pill" aria-label="{{ T "ffBentoViewAll" | default "查看全部" }}">
+              <span>{{ if $isZh }}全部{{ else }}All{{ end }}</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
               </svg>
             </a>
-          {{- end -}}
-        </div>
-      </div>
-
-      {{/* Card 2 (5-col): Quick Search + Direct Tag Shortcuts */}}
-      <div class="ff-glass-card ff-bento-card ff-bento-span-5 ff-reveal" style="--ff-delay: 190ms;">
-        <div class="ff-bento-head">
-          <div>
-            <h2 class="ff-bento-title">{{ T "ffBentoAboutExploreTitle" | default "快捷检索" }}</h2>
-            <p class="ff-bento-subtitle">
-              {{ if $isZh }}全局检索或按标签一步直达，无需层层翻找{{ else }}Global command palette or one-click tag shortcuts{{ end }}
-            </p>
           </div>
         </div>
 
-        <div class="ff-bento-pills">
-          {{- $seenTags := slice -}}
-          {{- range $explorePages -}}
-            {{- range .Params.tags -}}
-              {{- if and (not (in $seenTags .)) (lt (len $seenTags) 4) -}}
-                {{- $seenTags = $seenTags | append . -}}
-                <a href="{{ "explore/" | relLangURL }}?tag={{ . | urlquery }}" class="ff-topic-pill">#{{ . }}</a>
+        <span class="ff-dock-divider" aria-hidden="true"></span>
+
+        {{/* Curated Tag Shortcuts */}}
+        <div class="ff-dock-group ff-dock-group--tags">
+          <span class="ff-dock-label">
+            <span>{{ T "ffDockTags" | default "热门标签" }}</span>
+          </span>
+          <div class="ff-dock-pills">
+            {{- $seenTags := slice -}}
+            {{- range $explorePages -}}
+              {{- range .Params.tags -}}
+                {{- if and (not (in $seenTags .)) (lt (len $seenTags) 3) -}}
+                  {{- $seenTags = $seenTags | append . -}}
+                  <a href="{{ "explore/" | relLangURL }}?tag={{ . | urlquery }}" class="ff-dock-tag-pill ff-dock-tag-pill--explore">#{{ . }}</a>
+                {{- end -}}
               {{- end -}}
             {{- end -}}
-          {{- end -}}
-          {{- range $blogPages -}}
-            {{- range .Params.tags -}}
-              {{- if and (not (in $seenTags .)) (lt (len $seenTags) 7) -}}
-                {{- $seenTags = $seenTags | append . -}}
-                <a href="{{ "blog/" | relLangURL }}?tag={{ . | urlquery }}" class="ff-topic-pill">#{{ . }}</a>
+            {{- range $blogPages -}}
+              {{- range .Params.tags -}}
+                {{- if and (not (in $seenTags .)) (lt (len $seenTags) 5) -}}
+                  {{- $seenTags = $seenTags | append . -}}
+                  <a href="{{ "blog/" | relLangURL }}?tag={{ . | urlquery }}" class="ff-dock-tag-pill ff-dock-tag-pill--archive">#{{ . }}</a>
+                {{- end -}}
               {{- end -}}
             {{- end -}}
-          {{- end -}}
+          </div>
         </div>
 
-        <button type="button" class="ff-bento-command-bar" data-ff-open-spotlight>
-          <span class="ff-bento-command-left">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <span class="ff-dock-divider" aria-hidden="true"></span>
+
+        {{/* Compact Global Spotlight Trigger */}}
+        <div class="ff-dock-group ff-dock-group--search">
+          <button type="button" class="ff-dock-search-btn" data-ff-open-spotlight>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8" />
               <path d="m21 21-4.3-4.3" />
             </svg>
-            <span>{{ printf (T "ffBentoExplorePrompt" | default "Press %s to search across the site or switch theme") "⌘K / Ctrl+K" }}</span>
-          </span>
-          <kbd data-ff-kbd>Ctrl K</kbd>
-        </button>
-      </div>
-
-      {{/* Card 3 (6-col): Explore Direct Entries */}}
-      <div class="ff-glass-card ff-bento-card ff-bento-span-6 ff-reveal" style="--ff-delay: 230ms;">
-        <div class="ff-bento-head">
-          <div>
-            <div class="ff-bento-title-row">
-              <h2 class="ff-bento-title">
-                <a href="{{ "explore/" | relLangURL }}">{{ if $isZh }}探索{{ else }}Explore{{ end }}</a>
-              </h2>
-              <span class="ff-bento-badge">
-                {{ printf (T "ffBentoNotesCount" | default "%d items") (len $explorePages) }}
-              </span>
-            </div>
-            <p class="ff-bento-subtitle">
-              {{ if $isZh }}实用图文、短视频与步骤教程，方便随时检索和分享{{ else }}Practical step-by-step guides with screenshots, clips & links{{ end }}
-            </p>
-          </div>
-          <a
-            href="{{ "explore/" | relLangURL }}"
-            class="ff-bento-corner-link"
-            aria-label="{{ if $isZh }}探索{{ else }}Explore{{ end }}"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7 17 17 7" />
-              <path d="M7 7h10v10" />
-            </svg>
-          </a>
-        </div>
-
-        <div class="ff-bento-list">
-          {{- range first 3 $explorePages -}}
-            <a href="{{ .RelPermalink }}" class="ff-bento-row">
-              <div class="ff-bento-row-main">
-                <div class="ff-bento-row-title">{{ .Title }}</div>
-                <div class="ff-bento-row-desc">
-                  {{- if not .Date.IsZero }}{{ .Date.Format "2006.01" }}{{ end -}}
-                  {{- with .Params.duration }} · {{ . }}{{ end -}}
-                  {{- with .Params.tags }} · #{{ index . 0 }}{{ end -}}
-                </div>
-              </div>
-              <svg class="ff-bento-row-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </a>
-          {{- end -}}
-        </div>
-      </div>
-
-      {{/* Card 4 (6-col): Blog / Notes Direct Entries */}}
-      <div class="ff-glass-card ff-bento-card ff-bento-span-6 ff-reveal" style="--ff-delay: 270ms;">
-        <div class="ff-bento-head">
-          <div>
-            <div class="ff-bento-title-row">
-              <h2 class="ff-bento-title">
-                <a href="{{ "blog/" | relLangURL }}">{{ if $isZh }}沉淀{{ else }}Notes{{ end }}</a>
-              </h2>
-              <span class="ff-bento-badge">
-                {{ printf (T "ffBentoNotesCount" | default "%d items") (len $blogPages) }}
-              </span>
-            </div>
-            <p class="ff-bento-subtitle">
-              {{ if $isZh }}技术、生活与思考类的精选好文与书单，静心阅读学习{{ else }}Curated articles on tech, life & thinking for deep reading{{ end }}
-            </p>
-          </div>
-          <a
-            href="{{ "blog/" | relLangURL }}"
-            class="ff-bento-corner-link"
-            aria-label="{{ if $isZh }}沉淀{{ else }}Notes{{ end }}"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7 17 17 7" />
-              <path d="M7 7h10v10" />
-            </svg>
-          </a>
-        </div>
-
-        <div class="ff-bento-list">
-          {{- range first 3 $blogPages -}}
-            <a href="{{ .RelPermalink }}" class="ff-bento-row">
-              <div class="ff-bento-row-main">
-                <div class="ff-bento-row-title">{{ .Title }}</div>
-                <div class="ff-bento-row-desc">
-                  {{- if not .Date.IsZero }}{{ .Date.Format "2006.01" }}{{ end -}}
-                  {{- with .Params.source }} · {{ . }}{{ end -}}
-                  {{- with .Params.tags }} · #{{ index . 0 }}{{ end -}}
-                </div>
-              </div>
-              <svg class="ff-bento-row-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </a>
-          {{- end -}}
+            <span>{{ T "ffDockSearch" | default "全局检索" }}</span>
+            <kbd data-ff-kbd>Ctrl K</kbd>
+          </button>
         </div>
       </div>
     </section>
   </main>
 {{ end }}
+
+{{- define "ff-marquee-card" -}}
+  {{- $c := .card -}}
+  {{- $isExplore := eq $c.kind "explore" -}}
+  <a
+    href="{{ $c.url }}"
+    class="ff-marquee-card ff-marquee-card--{{ $c.kind }}"
+    data-ff-card-kind="{{ $c.kind }}"
+  >
+    <span class="ff-marquee-card-accent" aria-hidden="true"></span>
+    <div class="ff-marquee-card-head">
+      <span class="ff-marquee-badge ff-marquee-badge--{{ $c.kind }}">
+        <span class="ff-marquee-badge-dot" aria-hidden="true"></span>
+        <span>{{ if $isExplore }}{{ .exploreTag }}{{ else }}{{ .archiveTag }}{{ end }}</span>
+      </span>
+      <span class="ff-marquee-card-meta">
+        {{- if $c.featured -}}
+          <span class="ff-marquee-star" aria-label="Featured">★</span>
+        {{- end -}}
+        {{- if $c.meta -}}
+          <span>{{ $c.meta }}</span>
+        {{- else if $c.date -}}
+          <span>{{ $c.date }}</span>
+        {{- end -}}
+      </span>
+    </div>
+
+    <div class="ff-marquee-card-body">
+      <h3 class="ff-marquee-card-title">{{ $c.title }}</h3>
+      {{- if $c.desc -}}
+        <p class="ff-marquee-card-desc">{{ $c.desc }}</p>
+      {{- end -}}
+    </div>
+
+    <div class="ff-marquee-card-foot">
+      <div class="ff-marquee-card-tags">
+        {{- range $c.tags -}}
+          <span class="ff-marquee-tag">#{{ . }}</span>
+        {{- end -}}
+      </div>
+      <span class="ff-marquee-card-arrow" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </svg>
+      </span>
+    </div>
+  </a>
+{{- end -}}

@@ -141,6 +141,7 @@ html.ff-theme-transitioning::view-transition-new(root) {
   }
 
   .ff-glass-card,
+  .ff-marquee-card,
   .hextra-feature-card,
   .hextra-card,
   .ff-btn,

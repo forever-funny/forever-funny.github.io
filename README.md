@@ -13,20 +13,20 @@
 
 ## 日常快速新增内容
 
-在仓库根目录执行一键脚本，按提示输入标题和标签即可自动生成带注释的模板：
+在仓库根目录的 CMD 窗口执行一键脚本，按提示输入标题和标签即可自动生成带注释的模板：
 
-```powershell
-.\new-post.ps1
+```cmd
+new-post.cmd
 ```
 
 也可以直接传参一步生成：
 
-```powershell
-# 1. 新增一篇「探索」教程（自动建文件夹，图片和短视频直接拖进去即可）
-.\new-post.ps1 -Type explore -Slug setup-cursor -Title "Cursor 高效配置教程" -Tags "AI 工具,实用教程"
+```cmd
+REM 1. 新增一篇「探索」教程（自动建文件夹，图片和短视频直接拖进去即可）
+new-post.cmd -Type explore -Slug setup-cursor -Title "Cursor 高效配置教程" -Tags "AI 工具,实用教程"
 
-# 2. 新增一篇「沉淀」精选好文
-.\new-post.ps1 -Type archive -Slug deep-work-notes -Title "深度工作精读笔记" -Tags "思考,工作方法" -SourceUrl "https://example.com"
+REM 2. 新增一篇「沉淀」精选好文
+new-post.cmd -Type archive -Slug deep-work-notes -Title "深度工作精读笔记" -Tags "思考,工作方法" -SourceUrl "https://example.com"
 ```
 
 ### 「探索」教程放图片、短视频和外链的方式
@@ -61,11 +61,11 @@ content/zh-cn/explore/register-gmail/
 
 ## 本地预览与发布检查
 
-```powershell
-# 本地实时预览（http://localhost:1313/）
-.\serve-local.ps1
+```cmd
+REM 本地实时预览（http://localhost:1313/；如端口受限可加 --port 14141）
+serve-local.cmd
 
-# 生产构建 + 断链检查
+REM 生产构建 + 断链检查
 hugo --minify --cleanDestinationDir
 node scripts/check-links.mjs public
 ```

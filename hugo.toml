@@ -119,7 +119,7 @@ disableHugoGeneratorInject = true
   [params.navbar]
     displayTitle = false
     displayLogo = true
-    width = 'normal'
+    width = 'wide'
     [params.navbar.logo]
       path = 'images/logo.svg'
       dark = 'images/logo-dark.svg'
@@ -136,6 +136,7 @@ disableHugoGeneratorInject = true
   [params.search]
     enable = true
   [params.page]
+    width = 'wide'
     displayPagination = true
     [params.page.contextMenu]
       enable = true

@@ -1,71 +1,125 @@
 /* ==========================================================================
-   01. Apple Liquid Glass Design Tokens — Glacial Sky Blue Gradient Palette
+   01. Apple Liquid Glass Design Tokens — Sunrise Aurora Semantic Palette
+       - Explore (Tutorials): Glacial Sky Blue
+       - Archive / Notes: Coral Peach
+       - Timeline & Aurora Accents: Lavender Violet
    ========================================================================== */
 
 :root {
+  /* Global Layout Scale */
+  --ff-max-shell: 84rem;
+  --ff-max-nav-scrolled: 78rem;
+
   /* Canvas & Text */
-  --ff-canvas: #f2f8fd;
-  --ff-canvas-reading: #fafdff;
+  --ff-canvas: #f4f7fc;
+  --ff-canvas-reading: #fafcff;
   --ff-text-primary: #0f172a;
   --ff-text-secondary: #475569;
   --ff-text-tertiary: #64748b;
 
-  /* Glacial Light-Blue Gradient Accent */
-  --ff-accent: #0284c7;
-  --ff-accent-hover: #0369a1;
-  --ff-accent-light: #38bdf8;
-  --ff-accent-gradient: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 46%, #3b82f6 100%);
-  --ff-accent-gradient-btn: linear-gradient(135deg, #38b6ff 0%, #2b7cf6 100%);
-  --ff-accent-gradient-btn-hover: linear-gradient(135deg, #4ec0ff 0%, #3686fb 100%);
-  --ff-accent-gradient-soft: linear-gradient(135deg, rgba(125, 211, 252, 0.24) 0%, rgba(56, 189, 248, 0.16) 52%, rgba(96, 165, 250, 0.22) 100%);
-  --ff-accent-soft: rgba(56, 189, 248, 0.13);
-  --ff-accent-soft-strong: rgba(56, 189, 248, 0.22);
-  --ff-accent-border: rgba(56, 189, 248, 0.34);
-  --ff-accent-glow: rgba(56, 189, 248, 0.30);
+  /* Primary / Explore Accent — Glacial Sky Blue */
+  --ff-sky: #0284c7;
+  --ff-sky-hover: #0369a1;
+  --ff-sky-light: #38bdf8;
+  --ff-sky-gradient: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 46%, #3b82f6 100%);
+  --ff-sky-gradient-btn: linear-gradient(135deg, #38b6ff 0%, #2b7cf6 100%);
+  --ff-sky-gradient-btn-hover: linear-gradient(135deg, #4ec0ff 0%, #3686fb 100%);
+  --ff-sky-gradient-soft: linear-gradient(135deg, rgba(125, 211, 252, 0.24) 0%, rgba(56, 189, 248, 0.16) 52%, rgba(96, 165, 250, 0.22) 100%);
+  --ff-sky-soft: rgba(56, 189, 248, 0.13);
+  --ff-sky-soft-strong: rgba(56, 189, 248, 0.22);
+  --ff-sky-border: rgba(56, 189, 248, 0.36);
+  --ff-sky-glow: rgba(56, 189, 248, 0.30);
+  --ff-sky-shadow: rgba(37, 99, 235, 0.42);
+
+  /* Archive / Notes Accent — Coral Peach */
+  --ff-coral: #d93b5c;
+  --ff-coral-hover: #be123c;
+  --ff-coral-light: #fb7185;
+  --ff-coral-gradient: linear-gradient(135deg, #fda4af 0%, #fb7185 48%, #fb923c 100%);
+  --ff-coral-gradient-btn: linear-gradient(135deg, #f45b78 0%, #f97352 100%);
+  --ff-coral-gradient-btn-hover: linear-gradient(135deg, #fb6f8a 0%, #fb8563 100%);
+  --ff-coral-gradient-soft: linear-gradient(135deg, rgba(253, 164, 175, 0.24) 0%, rgba(251, 113, 133, 0.15) 52%, rgba(251, 146, 60, 0.20) 100%);
+  --ff-coral-soft: rgba(244, 63, 94, 0.10);
+  --ff-coral-soft-strong: rgba(244, 63, 94, 0.18);
+  --ff-coral-border: rgba(244, 114, 132, 0.36);
+  --ff-coral-glow: rgba(251, 113, 133, 0.28);
+  --ff-coral-shadow: rgba(225, 29, 72, 0.36);
+
+  /* Timeline & Atmosphere Accent — Lavender Violet */
+  --ff-violet: #6d4aff;
+  --ff-violet-hover: #5b21b6;
+  --ff-violet-light: #a78bfa;
+  --ff-violet-gradient: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 50%, #60a5fa 100%);
+  --ff-violet-gradient-btn: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+  --ff-violet-gradient-btn-hover: linear-gradient(135deg, #9b72fa 0%, #7377f5 100%);
+  --ff-violet-gradient-soft: linear-gradient(135deg, rgba(196, 181, 253, 0.24) 0%, rgba(167, 139, 250, 0.16) 52%, rgba(147, 197, 253, 0.20) 100%);
+  --ff-violet-soft: rgba(139, 92, 246, 0.11);
+  --ff-violet-soft-strong: rgba(139, 92, 246, 0.19);
+  --ff-violet-border: rgba(139, 92, 246, 0.34);
+  --ff-violet-glow: rgba(139, 92, 246, 0.28);
+  --ff-violet-shadow: rgba(109, 40, 217, 0.36);
+
+  /* Sunrise Aurora Multi-Stop Gradients */
+  --ff-aurora-gradient: linear-gradient(135deg, #0ea5e9 0%, #7c3aed 52%, #f45b78 100%);
+  --ff-aurora-title: linear-gradient(125deg, #0f172a 0%, #1e3a5f 36%, #5b3fd9 74%, #d93b5c 114%);
+
+  /* Active Semantic Accent Defaults (Explore / Global = Glacial Sky Blue) */
+  --ff-accent: var(--ff-sky);
+  --ff-accent-hover: var(--ff-sky-hover);
+  --ff-accent-light: var(--ff-sky-light);
+  --ff-accent-gradient: var(--ff-sky-gradient);
+  --ff-accent-gradient-btn: var(--ff-sky-gradient-btn);
+  --ff-accent-gradient-btn-hover: var(--ff-sky-gradient-btn-hover);
+  --ff-accent-gradient-soft: var(--ff-sky-gradient-soft);
+  --ff-accent-soft: var(--ff-sky-soft);
+  --ff-accent-soft-strong: var(--ff-sky-soft-strong);
+  --ff-accent-border: var(--ff-sky-border);
+  --ff-accent-glow: var(--ff-sky-glow);
+  --ff-accent-shadow: var(--ff-sky-shadow);
 
   /* Layered Liquid Glass Surfaces */
   --glass-bg-navbar: rgba(255, 255, 255, 0.72);
   --glass-bg-navbar-scrolled: rgba(255, 255, 255, 0.88);
-  --glass-bg-card: rgba(255, 255, 255, 0.62);
-  --glass-bg-card-hover: rgba(255, 255, 255, 0.78);
-  --glass-bg-subtle: rgba(255, 255, 255, 0.48);
-  --glass-bg-pill: rgba(255, 255, 255, 0.82);
-  --glass-bg-elevated: rgba(250, 253, 255, 0.88);
-  --glass-bg-reading-frame: rgba(255, 255, 255, 0.86);
-  --glass-bg-code: rgba(242, 248, 254, 0.84);
-  --glass-bg-code-header: rgba(226, 240, 252, 0.72);
+  --glass-bg-card: rgba(255, 255, 255, 0.64);
+  --glass-bg-card-hover: rgba(255, 255, 255, 0.80);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.50);
+  --glass-bg-pill: rgba(255, 255, 255, 0.84);
+  --glass-bg-elevated: rgba(251, 252, 255, 0.90);
+  --glass-bg-reading-frame: rgba(255, 255, 255, 0.88);
+  --glass-bg-code: rgba(244, 247, 254, 0.84);
+  --glass-bg-code-header: rgba(232, 240, 253, 0.72);
   --glass-scrim: rgba(15, 23, 42, 0.26);
 
   /* Specular Borders & Highlights */
   --glass-border: rgba(255, 255, 255, 0.76);
-  --glass-border-outer: rgba(14, 116, 180, 0.10);
-  --glass-border-hover: rgba(56, 189, 248, 0.42);
+  --glass-border-outer: rgba(30, 64, 124, 0.095);
+  --glass-border-hover: var(--ff-accent-border);
   --glass-highlight-top: inset 0 1px 0 rgba(255, 255, 255, 0.94);
-  --glass-highlight-inner: inset 0 0 0 1px rgba(255, 255, 255, 0.60);
-  --glass-sheen-color: rgba(255, 255, 255, 0.72);
-  --glass-sheen-accent: rgba(56, 189, 248, 0.14);
+  --glass-highlight-inner: inset 0 0 0 1px rgba(255, 255, 255, 0.62);
+  --glass-sheen-color: rgba(255, 255, 255, 0.74);
+  --glass-sheen-accent: rgba(139, 92, 246, 0.11);
 
   /* Soft Layered Apple Shadows */
   --glass-shadow-navbar:
-    0 8px 28px -8px rgba(14, 116, 180, 0.11),
+    0 8px 28px -8px rgba(30, 58, 138, 0.10),
     0 2px 6px -1px rgba(15, 23, 42, 0.05),
-    0 0 0 1px rgba(14, 116, 180, 0.08);
+    0 0 0 1px rgba(30, 64, 124, 0.08);
   --glass-shadow-navbar-scrolled:
-    0 14px 36px -10px rgba(14, 116, 180, 0.15),
+    0 14px 36px -10px rgba(30, 58, 138, 0.14),
     0 4px 10px -2px rgba(15, 23, 42, 0.06),
-    0 0 0 1px rgba(14, 116, 180, 0.11);
+    0 0 0 1px rgba(30, 64, 124, 0.11);
   --glass-shadow-card:
-    0 12px 32px -12px rgba(14, 116, 180, 0.10),
+    0 12px 32px -12px rgba(30, 58, 138, 0.09),
     0 2px 8px -2px rgba(15, 23, 42, 0.04),
-    0 0 0 1px rgba(14, 116, 180, 0.075);
+    0 0 0 1px rgba(30, 64, 124, 0.075);
   --glass-shadow-card-hover:
-    0 22px 46px -14px rgba(14, 116, 180, 0.16),
-    0 6px 16px -4px rgba(56, 189, 248, 0.14),
-    0 0 0 1px rgba(56, 189, 248, 0.28);
+    0 22px 46px -14px rgba(30, 58, 138, 0.15),
+    0 6px 18px -4px var(--ff-accent-glow),
+    0 0 0 1px var(--ff-accent-border);
   --glass-shadow-float:
     0 32px 72px -16px rgba(15, 23, 42, 0.22),
-    0 12px 28px -8px rgba(14, 116, 180, 0.14),
-    0 0 0 1px rgba(56, 189, 248, 0.16);
+    0 12px 28px -8px rgba(30, 58, 138, 0.13),
+    0 0 0 1px rgba(139, 92, 246, 0.16);
 
   /* Backdrop Blur & Saturation */
   --glass-blur-sm: blur(14px) saturate(170%);
@@ -89,66 +143,144 @@
 
 .dark {
   /* Canvas & Text */
-  --ff-canvas: #070d17;
-  --ff-canvas-reading: #0b1220;
+  --ff-canvas: #070b15;
+  --ff-canvas-reading: #0b101e;
   --ff-text-primary: #f1f5f9;
-  --ff-text-secondary: #94a3b8;
-  --ff-text-tertiary: #73849c;
+  --ff-text-secondary: #9aa7bd;
+  --ff-text-tertiary: #76859f;
 
-  /* Luminous Ice-Sky Blue Gradient Accent */
-  --ff-accent: #56c2ff;
-  --ff-accent-hover: #7dd3fc;
-  --ff-accent-light: #7dd3fc;
-  --ff-accent-gradient: linear-gradient(135deg, #93e4ff 0%, #38bdf8 50%, #60a5fa 100%);
-  --ff-accent-gradient-btn: linear-gradient(135deg, #22a7ec 0%, #2563eb 100%);
-  --ff-accent-gradient-btn-hover: linear-gradient(135deg, #38bdf8 0%, #3b82f6 100%);
-  --ff-accent-gradient-soft: linear-gradient(135deg, rgba(125, 211, 252, 0.16) 0%, rgba(56, 189, 248, 0.14) 52%, rgba(59, 130, 246, 0.18) 100%);
-  --ff-accent-soft: rgba(56, 189, 248, 0.15);
-  --ff-accent-soft-strong: rgba(56, 189, 248, 0.24);
-  --ff-accent-border: rgba(125, 211, 252, 0.32);
-  --ff-accent-glow: rgba(56, 189, 248, 0.32);
+  /* Explore Accent — Luminous Ice-Sky Blue */
+  --ff-sky: #56c2ff;
+  --ff-sky-hover: #7dd3fc;
+  --ff-sky-light: #7dd3fc;
+  --ff-sky-gradient: linear-gradient(135deg, #93e4ff 0%, #38bdf8 50%, #60a5fa 100%);
+  --ff-sky-gradient-btn: linear-gradient(135deg, #22a7ec 0%, #2563eb 100%);
+  --ff-sky-gradient-btn-hover: linear-gradient(135deg, #38bdf8 0%, #3b82f6 100%);
+  --ff-sky-gradient-soft: linear-gradient(135deg, rgba(125, 211, 252, 0.16) 0%, rgba(56, 189, 248, 0.14) 52%, rgba(59, 130, 246, 0.18) 100%);
+  --ff-sky-soft: rgba(56, 189, 248, 0.15);
+  --ff-sky-soft-strong: rgba(56, 189, 248, 0.24);
+  --ff-sky-border: rgba(125, 211, 252, 0.34);
+  --ff-sky-glow: rgba(56, 189, 248, 0.32);
+  --ff-sky-shadow: rgba(56, 189, 248, 0.38);
+
+  /* Archive / Notes Accent — Luminous Coral Peach */
+  --ff-coral: #ff859d;
+  --ff-coral-hover: #fda4af;
+  --ff-coral-light: #fda4af;
+  --ff-coral-gradient: linear-gradient(135deg, #fecdd3 0%, #fb7185 50%, #fdba74 100%);
+  --ff-coral-gradient-btn: linear-gradient(135deg, #e84c6d 0%, #ea684a 100%);
+  --ff-coral-gradient-btn-hover: linear-gradient(135deg, #f46380 0%, #f57a5c 100%);
+  --ff-coral-gradient-soft: linear-gradient(135deg, rgba(253, 164, 175, 0.16) 0%, rgba(251, 113, 133, 0.13) 52%, rgba(251, 146, 60, 0.16) 100%);
+  --ff-coral-soft: rgba(251, 113, 133, 0.15);
+  --ff-coral-soft-strong: rgba(251, 113, 133, 0.24);
+  --ff-coral-border: rgba(253, 164, 175, 0.34);
+  --ff-coral-glow: rgba(251, 113, 133, 0.32);
+  --ff-coral-shadow: rgba(251, 113, 133, 0.36);
+
+  /* Timeline & Atmosphere Accent — Luminous Lavender Violet */
+  --ff-violet: #b69cff;
+  --ff-violet-hover: #c4b5fd;
+  --ff-violet-light: #c4b5fd;
+  --ff-violet-gradient: linear-gradient(135deg, #ddd6fe 0%, #a78bfa 50%, #7dd3fc 100%);
+  --ff-violet-gradient-btn: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+  --ff-violet-gradient-btn-hover: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+  --ff-violet-gradient-soft: linear-gradient(135deg, rgba(196, 181, 253, 0.15) 0%, rgba(167, 139, 250, 0.13) 52%, rgba(125, 211, 252, 0.15) 100%);
+  --ff-violet-soft: rgba(167, 139, 250, 0.15);
+  --ff-violet-soft-strong: rgba(167, 139, 250, 0.24);
+  --ff-violet-border: rgba(196, 181, 253, 0.34);
+  --ff-violet-glow: rgba(167, 139, 250, 0.32);
+  --ff-violet-shadow: rgba(139, 92, 246, 0.38);
+
+  /* Sunrise Aurora Multi-Stop Gradients */
+  --ff-aurora-gradient: linear-gradient(135deg, #7dd3fc 0%, #c4b5fd 52%, #fda4af 100%);
+  --ff-aurora-title: linear-gradient(125deg, #ffffff 0%, #e0f2fe 38%, #ddd6fe 74%, #fecdd3 114%);
 
   /* Layered Smoked Liquid Glass Surfaces */
-  --glass-bg-navbar: rgba(13, 21, 35, 0.74);
-  --glass-bg-navbar-scrolled: rgba(10, 17, 29, 0.90);
-  --glass-bg-card: rgba(16, 26, 43, 0.56);
-  --glass-bg-card-hover: rgba(22, 35, 57, 0.72);
-  --glass-bg-subtle: rgba(148, 197, 255, 0.055);
-  --glass-bg-pill: rgba(148, 197, 255, 0.12);
-  --glass-bg-elevated: rgba(14, 23, 38, 0.88);
-  --glass-bg-reading-frame: rgba(13, 21, 35, 0.80);
-  --glass-bg-code: rgba(10, 17, 28, 0.86);
-  --glass-bg-code-header: rgba(148, 197, 255, 0.06);
-  --glass-scrim: rgba(3, 8, 18, 0.64);
+  --glass-bg-navbar: rgba(13, 19, 34, 0.74);
+  --glass-bg-navbar-scrolled: rgba(10, 15, 28, 0.90);
+  --glass-bg-card: rgba(17, 24, 42, 0.58);
+  --glass-bg-card-hover: rgba(23, 33, 56, 0.74);
+  --glass-bg-subtle: rgba(186, 206, 255, 0.055);
+  --glass-bg-pill: rgba(186, 206, 255, 0.12);
+  --glass-bg-elevated: rgba(14, 21, 36, 0.90);
+  --glass-bg-reading-frame: rgba(13, 20, 35, 0.82);
+  --glass-bg-code: rgba(10, 16, 28, 0.88);
+  --glass-bg-code-header: rgba(186, 206, 255, 0.06);
+  --glass-scrim: rgba(3, 8, 18, 0.66);
 
   /* Specular Borders & Highlights */
-  --glass-border: rgba(186, 230, 253, 0.14);
-  --glass-border-outer: rgba(186, 230, 253, 0.10);
-  --glass-border-hover: rgba(125, 211, 252, 0.36);
-  --glass-highlight-top: inset 0 1px 0 rgba(224, 242, 254, 0.18);
-  --glass-highlight-inner: inset 0 0 0 1px rgba(186, 230, 253, 0.07);
-  --glass-sheen-color: rgba(186, 230, 253, 0.11);
-  --glass-sheen-accent: rgba(56, 189, 248, 0.14);
+  --glass-border: rgba(196, 214, 255, 0.14);
+  --glass-border-outer: rgba(196, 214, 255, 0.10);
+  --glass-border-hover: var(--ff-accent-border);
+  --glass-highlight-top: inset 0 1px 0 rgba(226, 232, 255, 0.17);
+  --glass-highlight-inner: inset 0 0 0 1px rgba(196, 214, 255, 0.07);
+  --glass-sheen-color: rgba(226, 232, 255, 0.11);
+  --glass-sheen-accent: rgba(167, 139, 250, 0.14);
 
   /* Deep Ambient Shadows */
   --glass-shadow-navbar:
-    0 12px 34px -8px rgba(0, 0, 0, 0.54),
+    0 12px 34px -8px rgba(0, 0, 0, 0.56),
     0 2px 8px rgba(0, 0, 0, 0.36),
-    0 0 0 1px rgba(186, 230, 253, 0.10);
+    0 0 0 1px rgba(196, 214, 255, 0.10);
   --glass-shadow-navbar-scrolled:
     0 18px 44px -10px rgba(0, 0, 0, 0.70),
     0 4px 12px rgba(0, 0, 0, 0.44),
-    0 0 0 1px rgba(186, 230, 253, 0.14);
+    0 0 0 1px rgba(196, 214, 255, 0.14);
   --glass-shadow-card:
-    0 14px 36px -12px rgba(0, 0, 0, 0.48),
+    0 14px 36px -12px rgba(0, 0, 0, 0.50),
     0 2px 8px rgba(0, 0, 0, 0.28),
-    0 0 0 1px rgba(186, 230, 253, 0.09);
+    0 0 0 1px rgba(196, 214, 255, 0.09);
   --glass-shadow-card-hover:
     0 24px 54px -14px rgba(0, 0, 0, 0.66),
-    0 8px 24px -6px rgba(56, 189, 248, 0.18),
-    0 0 0 1px rgba(125, 211, 252, 0.28);
+    0 8px 24px -6px var(--ff-accent-glow),
+    0 0 0 1px var(--ff-accent-border);
   --glass-shadow-float:
     0 36px 84px -16px rgba(0, 0, 0, 0.80),
     0 12px 30px -8px rgba(0, 0, 0, 0.52),
-    0 0 0 1px rgba(186, 230, 253, 0.16);
+    0 0 0 1px rgba(196, 214, 255, 0.16);
+}
+
+/* ==========================================================================
+   Section-Level Semantic Accent Scoping
+   ========================================================================== */
+
+body[data-ff-section="archive"],
+.ff-collection--archive,
+[data-ff-single-kind="archive"] {
+  --primary-hue: 348deg;
+  --primary-saturation: 78%;
+  --ff-accent: var(--ff-coral);
+  --ff-accent-hover: var(--ff-coral-hover);
+  --ff-accent-light: var(--ff-coral-light);
+  --ff-accent-gradient: var(--ff-coral-gradient);
+  --ff-accent-gradient-btn: var(--ff-coral-gradient-btn);
+  --ff-accent-gradient-btn-hover: var(--ff-coral-gradient-btn-hover);
+  --ff-accent-gradient-soft: var(--ff-coral-gradient-soft);
+  --ff-accent-soft: var(--ff-coral-soft);
+  --ff-accent-soft-strong: var(--ff-coral-soft-strong);
+  --ff-accent-border: var(--ff-coral-border);
+  --ff-accent-glow: var(--ff-coral-glow);
+  --ff-accent-shadow: var(--ff-coral-shadow);
+  --glass-border-hover: var(--ff-coral-border);
+  --glass-sheen-accent: var(--ff-coral-soft);
+}
+
+body[data-ff-section="timeline"],
+.ff-timeline-shell {
+  --primary-hue: 258deg;
+  --primary-saturation: 84%;
+  --ff-accent: var(--ff-violet);
+  --ff-accent-hover: var(--ff-violet-hover);
+  --ff-accent-light: var(--ff-violet-light);
+  --ff-accent-gradient: var(--ff-violet-gradient);
+  --ff-accent-gradient-btn: var(--ff-violet-gradient-btn);
+  --ff-accent-gradient-btn-hover: var(--ff-violet-gradient-btn-hover);
+  --ff-accent-gradient-soft: var(--ff-violet-gradient-soft);
+  --ff-accent-soft: var(--ff-violet-soft);
+  --ff-accent-soft-strong: var(--ff-violet-soft-strong);
+  --ff-accent-border: var(--ff-violet-border);
+  --ff-accent-glow: var(--ff-violet-glow);
+  --ff-accent-shadow: var(--ff-violet-shadow);
+  --glass-border-hover: var(--ff-violet-border);
+  --glass-sheen-accent: var(--ff-violet-soft);
 }
